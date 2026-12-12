@@ -1,0 +1,24 @@
+# Agent
+langgraph>=1.3,<2
+langgraph-checkpoint-sqlite>=3.2,<4
+langchain>=1.6,<2
+langchain-core>=1.9,<2
+langchain-groq>=1.2,<2
+langchain-anthropic>=1.9,<2   # optional alternative provider
+pydantic>=2.10,<3
+
+# Jobs API + resilience
+httpx>=0.28
+tenacity>=9.0
+
+# Interfaces
+streamlit>=1.50
+rich>=13.0
+python-dotenv>=1.0
+
+# Tests
+pytest>=8.0
+
+# Optional: other LLM providers (set LLM_MODEL=openai:... or google_genai:...)
+# langchain-openai>=1.0
+# langchain-google-genai>=3.0
