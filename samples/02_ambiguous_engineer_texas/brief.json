@@ -1,0 +1,1475 @@
+{
+  "role": "Software Engineer",
+  "location": "Texas",
+  "country": "United States",
+  "summary": "Texas shows about 1,252 active software engineer ads, with a median advertised salary of USD 161,000 per year. AI, Distributed Systems and Python are the most frequently requested skills, and only 36% of postings disclose pay. The market is competitive, so positioning salary attractively and highlighting these top skills will help win candidates quickly.",
+  "insights": [
+    {
+      "statement": "There are roughly 1,252 live ads for the most common software engineer search query in Texas.",
+      "category": "demand",
+      "confidence": "Medium",
+      "evidence_postings": 1252,
+      "fact_ids": [
+        "D2"
+      ]
+    },
+    {
+      "statement": "Median advertised compensation is USD 161,000 per year, with the middle 50% between USD 135,000 and USD 172,000.",
+      "category": "compensation",
+      "confidence": "High",
+      "evidence_postings": 43,
+      "fact_ids": [
+        "C2"
+      ]
+    },
+    {
+      "statement": "Advertised salaries vary widely, from as low as USD 30,000 up to USD 239,000 per year.",
+      "category": "compensation",
+      "confidence": "Medium",
+      "evidence_postings": 43,
+      "fact_ids": [
+        "C3"
+      ]
+    },
+    {
+      "statement": "Only 36% of postings disclose usable pay, so salary data may be incomplete.",
+      "category": "compensation",
+      "confidence": "High",
+      "evidence_postings": 120,
+      "fact_ids": [
+        "C1"
+      ]
+    },
+    {
+      "statement": "The most active employers are Deloitte (11 postings), Amazon (10), and Oracle (9).",
+      "category": "demand",
+      "confidence": "High",
+      "evidence_postings": 120,
+      "fact_ids": [
+        "D4"
+      ]
+    },
+    {
+      "statement": "AI appears in 8 postings, Distributed Systems in 7, and Python in 7, making them the top requested skills.",
+      "category": "skills",
+      "confidence": "Medium",
+      "evidence_postings": 7,
+      "fact_ids": [
+        "S1",
+        "S2",
+        "S3"
+      ]
+    }
+  ],
+  "recommendations": {
+    "job_title": "Mobile Developer - Project Software Engineer III",
+    "title_rationale": "Chosen because it is tied for the highest count (5 postings) among the observed titles, making it the most recognizable title in the sample.",
+    "salary_band": {
+      "currency": "USD",
+      "period": "year",
+      "low": 135000.0,
+      "high": 172000.0,
+      "basis": "middle 50% of advertised pay; 43 postings with pay",
+      "confidence": "High"
+    },
+    "salary_band_note": null,
+    "lead_skills": [
+      "AI",
+      "Distributed Systems",
+      "Python",
+      "Machine Learning",
+      "Software Architecture"
+    ]
+  },
+  "hiring_outlook": {
+    "rating": "Competitive",
+    "reason": "Competitive – 1,252 active ads and 57 distinct employers signal strong demand and many competing firms."
+  },
+  "market_snapshot": {
+    "postings_fetched": 154,
+    "postings_relevant": 140,
+    "postings_analysed": 120,
+    "live_ads_largest_query": 1252,
+    "posted_last_7_days": 101,
+    "newest_ads_only": true,
+    "median_posting_age_days": 1.6,
+    "distinct_employers": 57,
+    "pay_currency": "USD",
+    "pay_period": "year",
+    "postings_with_pay": 43,
+    "pay_disclosure_rate": 0.358,
+    "pay_median": 161000,
+    "pay_p25": 135000,
+    "pay_p75": 172000,
+    "searched_location": "Texas"
+  },
+  "top_skills": [
+    {
+      "name": "AI",
+      "count": 8,
+      "share": 0.08,
+      "variants": [
+        "AI"
+      ],
+      "example_posting_ids": [
+        "6001902494",
+        "6000939609",
+        "6000935031",
+        "5998082085",
+        "5998081971"
+      ]
+    },
+    {
+      "name": "Distributed Systems",
+      "count": 7,
+      "share": 0.07,
+      "variants": [
+        "Distributed Systems",
+        "distributed systems"
+      ],
+      "example_posting_ids": [
+        "6002105596",
+        "6001449718",
+        "6001449695",
+        "5992181234",
+        "5990819115"
+      ]
+    },
+    {
+      "name": "Python",
+      "count": 7,
+      "share": 0.07,
+      "variants": [
+        "Python"
+      ],
+      "example_posting_ids": [
+        "6002176116",
+        "6002047540",
+        "6002043162",
+        "6002033019",
+        "6001905159"
+      ]
+    },
+    {
+      "name": "Debugging",
+      "count": 6,
+      "share": 0.06,
+      "variants": [
+        "Debugging",
+        "debugging"
+      ],
+      "example_posting_ids": [
+        "6001449718",
+        "6001359358",
+        "6000390937",
+        "6000390895",
+        "5999928581"
+      ]
+    },
+    {
+      "name": "Generative AI",
+      "count": 6,
+      "share": 0.06,
+      "variants": [
+        "Generative AI"
+      ],
+      "example_posting_ids": [
+        "6002041408",
+        "6001449943",
+        "6001433401",
+        "6001433230",
+        "6001433228"
+      ]
+    },
+    {
+      "name": "Machine Learning",
+      "count": 6,
+      "share": 0.06,
+      "variants": [
+        "Machine Learning"
+      ],
+      "example_posting_ids": [
+        "6002144321",
+        "6002105154",
+        "6002099189",
+        "6002032240",
+        "6001163642"
+      ]
+    },
+    {
+      "name": "Software Architecture",
+      "count": 6,
+      "share": 0.06,
+      "variants": [
+        "Software Architecture",
+        "software architecture"
+      ],
+      "example_posting_ids": [
+        "6001359358",
+        "6001012042",
+        "6000390937",
+        "6000390895",
+        "5999928581"
+      ]
+    },
+    {
+      "name": "Java",
+      "count": 5,
+      "share": 0.05,
+      "variants": [
+        "Java"
+      ],
+      "example_posting_ids": [
+        "6002047594",
+        "6002041349",
+        "6001444797",
+        "6001431128",
+        "6001431117"
+      ]
+    },
+    {
+      "name": "AWS",
+      "count": 4,
+      "share": 0.04,
+      "variants": [
+        "AWS"
+      ],
+      "example_posting_ids": [
+        "6002047540",
+        "6002041349",
+        "6001905159",
+        "6001190820"
+      ]
+    },
+    {
+      "name": "Embedded Software",
+      "count": 4,
+      "share": 0.04,
+      "variants": [
+        "Embedded Software"
+      ],
+      "example_posting_ids": [
+        "5992181234",
+        "5990819115",
+        "5990807873",
+        "5990679961"
+      ]
+    }
+  ],
+  "top_employers": [
+    {
+      "name": "Deloitte",
+      "count": 11,
+      "share": 0.09166666666666666
+    },
+    {
+      "name": "Amazon",
+      "count": 10,
+      "share": 0.08333333333333333
+    },
+    {
+      "name": "Oracle",
+      "count": 9,
+      "share": 0.075
+    },
+    {
+      "name": "Pinnacle Technical Resources",
+      "count": 7,
+      "share": 0.058333333333333334
+    },
+    {
+      "name": "Cisco",
+      "count": 6,
+      "share": 0.05
+    },
+    {
+      "name": "Elastic",
+      "count": 6,
+      "share": 0.05
+    },
+    {
+      "name": "Revature",
+      "count": 5,
+      "share": 0.041666666666666664
+    },
+    {
+      "name": "Dell, Inc.",
+      "count": 4,
+      "share": 0.03333333333333333
+    }
+  ],
+  "caveats": [
+    "Only the newest matching ads were analysed, so recency figures overstate how fresh the market appears.",
+    "Pay data is limited to 36% of postings that disclosed salaries, which may omit higher or lower ranges.",
+    "Skill counts cover 100 of the 120 analysed postings, so less common skills could be under‑represented."
+  ],
+  "run_notes": {
+    "thread_id": "run-b27dd104",
+    "generated_at": "2026-12-13T13:13:11+00:00",
+    "data_source": "Adzuna jobs API (live postings)",
+    "models": {
+      "main": "groq:openai/gpt-oss-120b",
+      "fast": "groq:openai/gpt-oss-20b",
+      "fallback": "groq:qwen/qwen3.8-27b"
+    },
+    "questions_asked": [
+      {
+        "round": 1,
+        "question": "Which type of engineer are you looking to hire?",
+        "answer": "Software Engineer"
+      },
+      {
+        "round": 1,
+        "question": "Do you want candidates from the entire state of Texas or a specific city/metro area?",
+        "answer": "Whole State"
+      }
+    ],
+    "plan_feedback": [],
+    "search_plan": {
+      "title_variants": [
+        "Software Engineer",
+        "Software Developer",
+        "Software Engineer I",
+        "Software Engineer II",
+        "Software Engineer (Backend)"
+      ],
+      "location": "Texas",
+      "country_code": "us",
+      "distance_km": null,
+      "max_days_old": 30,
+      "target_postings": 120,
+      "title_must_match": [
+        [
+          "software",
+          "dev",
+          "developer",
+          "sde",
+          "programmer",
+          "full stack",
+          "backend",
+          "frontend"
+        ],
+        [
+          "engineer",
+          "developer",
+          "programmer",
+          "coder"
+        ]
+      ],
+      "exclude_keywords": [
+        "civil",
+        "mechanical",
+        "electrical",
+        "sales",
+        "marketing",
+        "product",
+        "data scientist",
+        "analyst"
+      ],
+      "broader_titles": [
+        "Full Stack Engineer",
+        "Backend Engineer",
+        "Frontend Engineer"
+      ],
+      "broader_location": "",
+      "rationale": "Search for standard software engineering roles across Texas, using common title variants and inclusive keyword groups while excluding non‑software engineering postings."
+    },
+    "postings_fetched": 154,
+    "postings_relevant": 140,
+    "postings_analysed": 120,
+    "api_calls": 2,
+    "api_errors": [],
+    "broadening_steps": [],
+    "assumptions": [
+      "Texas resolved to country code 'us'"
+    ],
+    "warnings": [
+      "Analysed the 120 most recent of 140 relevant postings.",
+      "Only the newest matching ads were analysed, so recency figures overstate how fresh the market is and do not affect the hiring outlook.",
+      "2 analysis batch(es) failed; skill counts cover 100 of 120 postings."
+    ],
+    "confidence_policy": "Volume facts: High >= 50 postings, Medium 15-49, Low < 15. Pay: High if >= 30 postings disclose pay and p75/p25 <= 2, Medium if >= 10, else Low; capped at Medium if > 25% of pay figures were converted from non-annual periods. Skills: High if >= 40 postings analysed and >= 10 mentions, Medium if >= 15 analysed and >= 4 mentions, else Low; capped at Medium if an analysis batch failed. All facts capped at Medium when the location had to be broadened."
+  },
+  "evidence": [
+    {
+      "id": "6002350218",
+      "title": "Software Development Engineer II, Amazon Flex, Last Mile - UTX",
+      "company": "Amazon",
+      "location": "Austin, Travis County",
+      "created": "2026-12-13",
+      "salary": "143,700-194,400",
+      "url": "https://www.adzuna.com/land/ad/6002350218?se=gjRfXvb28RGBrqcl8Mb7jQ&utm_medium=api&utm_source=7f45f81e&v=9EF3DAAC131D16F06323A113A522221554D7D930"
+    },
+    {
+      "id": "6002253282",
+      "title": "Staff Software Engineer",
+      "company": "FINRA",
+      "location": "Plano, Collin County",
+      "created": "2026-12-13",
+      "salary": "100,800-180,400",
+      "url": "https://www.adzuna.com/details/6002253282?utm_medium=api&utm_source=7f45f81e"
+    },
+    {
+      "id": "6002205543",
+      "title": "Lead Software Engineer",
+      "company": "JPMorganChase",
+      "location": "Plano, Collin County",
+      "created": "2026-12-13",
+      "salary": null,
+      "url": "https://www.adzuna.com/land/ad/6002205543?se=iozpYdH28RGj6o5JssM-ew&utm_medium=api&utm_source=7f45f81e&v=F02A922B9CF739C51A983B08E057C20F037940C8"
+    },
+    {
+      "id": "6002176116",
+      "title": "Hybrid Senior Full Stack Software Engineer",
+      "company": "GD Information Technology",
+      "location": "Arlington, Tarrant County",
+      "created": "2026-12-13",
+      "salary": "187,179-207,000",
+      "url": "https://www.adzuna.com/land/ad/6002176116?se=iozpYdH28RGj6o5JssM-ew&utm_medium=api&utm_source=7f45f81e&v=531637332C2CE38A4800CDDE350296D9AB20F5B1"
+    },
+    {
+      "id": "6002144321",
+      "title": "Software Developer (part-time work from home) - AI Trainer",
+      "company": "DataAnnotation",
+      "location": "Richardson, Dallas",
+      "created": "2026-12-13",
+      "salary": null,
+      "url": "https://www.adzuna.com/land/ad/6002144321?se=vkVkY9H28RGj6o5JssM-ew&utm_medium=api&utm_source=7f45f81e&v=537A81CAB64670624284B1BDA1BDF951DACAB098"
+    },
+    {
+      "id": "6002129908",
+      "title": "Automation Software Engineer III, Solar Operations",
+      "company": "Blue Origin",
+      "location": "Central, Angelina County",
+      "created": "2026-12-13",
+      "salary": null,
+      "url": "https://www.adzuna.com/details/6002129908?utm_medium=api&utm_source=7f45f81e"
+    },
+    {
+      "id": "6002126947",
+      "title": "Principal Software Quality Engineer",
+      "company": "Red Hat",
+      "location": "Plano, Collin County",
+      "created": "2026-12-13",
+      "salary": "125,611-195,680",
+      "url": "https://www.adzuna.com/land/ad/6002126947?se=iozpYdH28RGj6o5JssM-ew&utm_medium=api&utm_source=7f45f81e&v=18B5A99607E4F13AEC4369FD6DD50E40713D18AE"
+    },
+    {
+      "id": "6002105596",
+      "title": "Software Engineer Security Server Applications, Enterprise Technology Services",
+      "company": "Apple",
+      "location": "Mc Neil, Travis County",
+      "created": "2026-12-13",
+      "salary": null,
+      "url": "https://www.adzuna.com/details/6002105596?utm_medium=api&utm_source=7f45f81e"
+    },
+    {
+      "id": "6002105154",
+      "title": "Data Software Engineer (part-time work from home) - AI Trainer",
+      "company": "DataAnnotation",
+      "location": "Addison, Dallas",
+      "created": "2026-12-13",
+      "salary": null,
+      "url": "https://www.adzuna.com/land/ad/6002105154?se=iozpYdH28RGj6o5JssM-ew&utm_medium=api&utm_source=7f45f81e&v=DCB450C5DA0D963D8431F9D3CCA8BFDAF90048FB"
+    },
+    {
+      "id": "6002099189",
+      "title": "Data Software Engineer (part-time work from home) - AI Trainer",
+      "company": "DataAnnotation",
+      "location": "College Station, Brazos County",
+      "created": "2026-12-13",
+      "salary": null,
+      "url": "https://www.adzuna.com/land/ad/6002099189?se=iozpYdH28RGj6o5JssM-ew&utm_medium=api&utm_source=7f45f81e&v=E915A5D73AD71AFF671998A4A887DD2AB9F8B4BF"
+    },
+    {
+      "id": "6002078221",
+      "title": "Senior Software Engineer",
+      "company": "Lynx Software Technologies, Inc.",
+      "location": "Crestwood, Houston",
+      "created": "2026-12-12",
+      "salary": null,
+      "url": "https://www.adzuna.com/details/6002078221?utm_medium=api&utm_source=7f45f81e"
+    },
+    {
+      "id": "6002047540",
+      "title": "Full Stack Software Engineer – Python, React & AWS",
+      "company": "Pinnacle Technical Resources",
+      "location": "Village, Dallas",
+      "created": "2026-12-12",
+      "salary": "135,200-145,600",
+      "url": "https://www.adzuna.com/details/6002047540?utm_medium=api&utm_source=7f45f81e"
+    },
+    {
+      "id": "6002047594",
+      "title": "Senior Full Stack Software Engineer – Java/Spring Boot & Angular/React",
+      "company": "Pinnacle Technical Resources",
+      "location": "Euless, Tarrant County",
+      "created": "2026-12-12",
+      "salary": "104,000-114,400",
+      "url": "https://www.adzuna.com/details/6002047594?utm_medium=api&utm_source=7f45f81e"
+    },
+    {
+      "id": "6002043450",
+      "title": "Senior CRM Software Engineer – Siebel / Dynamics 365",
+      "company": "Pinnacle Technical Resources",
+      "location": "Euless, Tarrant County",
+      "created": "2026-12-12",
+      "salary": "135,200-145,600",
+      "url": "https://www.adzuna.com/details/6002043450?utm_medium=api&utm_source=7f45f81e"
+    },
+    {
+      "id": "6002043162",
+      "title": "Software Engineer-Other - Advanced",
+      "company": "Pinnacle Technical Resources",
+      "location": "Prestonwood, Collin County",
+      "created": "2026-12-12",
+      "salary": "156,000-166,400",
+      "url": "https://www.adzuna.com/details/6002043162?utm_medium=api&utm_source=7f45f81e"
+    },
+    {
+      "id": "6002043112",
+      "title": "Senior Software Engineer – Agentic AI Platform",
+      "company": "Pinnacle Technical Resources",
+      "location": "Euless, Tarrant County",
+      "created": "2026-12-12",
+      "salary": "124,800-135,200",
+      "url": "https://www.adzuna.com/details/6002043112?utm_medium=api&utm_source=7f45f81e"
+    },
+    {
+      "id": "6002043009",
+      "title": "Senior Software Engineer- Ab Initio Developer",
+      "company": "Pinnacle Technical Resources",
+      "location": "Eden, Concho County",
+      "created": "2026-12-12",
+      "salary": "104,000-112,320",
+      "url": "https://www.adzuna.com/details/6002043009?utm_medium=api&utm_source=7f45f81e"
+    },
+    {
+      "id": "6002041408",
+      "title": "Software Engineer",
+      "company": "Genesis10",
+      "location": "Prestonwood, Collin County",
+      "created": "2026-12-12",
+      "salary": null,
+      "url": "https://www.adzuna.com/details/6002041408?utm_medium=api&utm_source=7f45f81e"
+    },
+    {
+      "id": "6002041349",
+      "title": "Software Engineer-Other - Advanced",
+      "company": "Pinnacle Technical Resources",
+      "location": "Crestwood, Houston",
+      "created": "2026-12-12",
+      "salary": null,
+      "url": "https://www.adzuna.com/details/6002041349?utm_medium=api&utm_source=7f45f81e"
+    },
+    {
+      "id": "6002033579",
+      "title": "Software Applications Engineer",
+      "company": "BC Forward",
+      "location": "Spring, Harris County",
+      "created": "2026-12-12",
+      "salary": "101,920-122,720",
+      "url": "https://www.adzuna.com/details/6002033579?utm_medium=api&utm_source=7f45f81e"
+    },
+    {
+      "id": "6002033019",
+      "title": "Sr. Software Engineer (C++)",
+      "company": "Drevol",
+      "location": "Coppell, Dallas",
+      "created": "2026-12-12",
+      "salary": null,
+      "url": "https://www.adzuna.com/details/6002033019?utm_medium=api&utm_source=7f45f81e"
+    },
+    {
+      "id": "6002032240",
+      "title": "Senior Embedded Software Engineer",
+      "company": "Russ Hadick & Associates",
+      "location": "Mount Sharp, Hays County",
+      "created": "2026-12-12",
+      "salary": "130,000-190,000",
+      "url": "https://www.adzuna.com/details/6002032240?utm_medium=api&utm_source=7f45f81e"
+    },
+    {
+      "id": "6001905159",
+      "title": "Software Engineer III - Python, Databricks and AWS",
+      "company": "JPMorgan Chase Bank, N.A.",
+      "location": "Plano, Collin County",
+      "created": "2026-12-12",
+      "salary": null,
+      "url": "https://www.adzuna.com/details/6001905159?utm_medium=api&utm_source=7f45f81e"
+    },
+    {
+      "id": "6001904980",
+      "title": "Lead Software Engineer",
+      "company": "JPMorgan Chase Bank, N.A.",
+      "location": "Plano, Collin County",
+      "created": "2026-12-12",
+      "salary": null,
+      "url": "https://www.adzuna.com/details/6001904980?utm_medium=api&utm_source=7f45f81e"
+    },
+    {
+      "id": "6001902517",
+      "title": "Senior Principal Software Engineer - Agentic AI Development-IT",
+      "company": "Dell, Inc.",
+      "location": "Round Rock, Williamson County",
+      "created": "2026-12-12",
+      "salary": "147,200-202,400",
+      "url": "https://www.adzuna.com/details/6001902517?utm_medium=api&utm_source=7f45f81e"
+    },
+    {
+      "id": "6001902494",
+      "title": "Senior Software Engineer for Infrastructure Automation - IT",
+      "company": "Dell, Inc.",
+      "location": "Round Rock, Williamson County",
+      "created": "2026-12-12",
+      "salary": "123,200-169,400",
+      "url": "https://www.adzuna.com/details/6001902494?utm_medium=api&utm_source=7f45f81e"
+    },
+    {
+      "id": "6001902528",
+      "title": "Technical Staff, Software Engineer IT- Incentive Compensation",
+      "company": "Dell, Inc.",
+      "location": "Round Rock, Williamson County",
+      "created": "2026-12-12",
+      "salary": "178,400-245,300",
+      "url": "https://www.adzuna.com/details/6001902528?utm_medium=api&utm_source=7f45f81e"
+    },
+    {
+      "id": "6001902518",
+      "title": "Senior Principal Software Engineer IT - Incentive Compensation",
+      "company": "Dell, Inc.",
+      "location": "Round Rock, Williamson County",
+      "created": "2026-12-12",
+      "salary": "147,200-202,400",
+      "url": "https://www.adzuna.com/details/6001902518?utm_medium=api&utm_source=7f45f81e"
+    },
+    {
+      "id": "6001449944",
+      "title": "Lead Principal Application Software Engineer",
+      "company": "Oracle",
+      "location": "Tarrytown, Travis County",
+      "created": "2026-12-12",
+      "salary": null,
+      "url": "https://www.adzuna.com/details/6001449944?utm_medium=api&utm_source=7f45f81e"
+    },
+    {
+      "id": "6001449943",
+      "title": "Principal Platform Software Engineer",
+      "company": "Oracle",
+      "location": "Tarrytown, Travis County",
+      "created": "2026-12-12",
+      "salary": null,
+      "url": "https://www.adzuna.com/details/6001449943?utm_medium=api&utm_source=7f45f81e"
+    },
+    {
+      "id": "6001449718",
+      "title": "Senior Platform Software Engineer",
+      "company": "Oracle",
+      "location": "Tarrytown, Travis County",
+      "created": "2026-12-12",
+      "salary": null,
+      "url": "https://www.adzuna.com/details/6001449718?utm_medium=api&utm_source=7f45f81e"
+    },
+    {
+      "id": "6001449695",
+      "title": "Principal Application Software Engineer- Oracle Health",
+      "company": "Oracle",
+      "location": "Tarrytown, Travis County",
+      "created": "2026-12-12",
+      "salary": null,
+      "url": "https://www.adzuna.com/details/6001449695?utm_medium=api&utm_source=7f45f81e"
+    },
+    {
+      "id": "6001449624",
+      "title": "Senior Software Engineer, Core Infrastructure",
+      "company": "Oracle",
+      "location": "Tarrytown, Travis County",
+      "created": "2026-12-12",
+      "salary": null,
+      "url": "https://www.adzuna.com/details/6001449624?utm_medium=api&utm_source=7f45f81e"
+    },
+    {
+      "id": "6001444899",
+      "title": "Lead Software Engineer",
+      "company": "JPMorgan Chase",
+      "location": "Plano, Collin County",
+      "created": "2026-12-12",
+      "salary": null,
+      "url": "https://www.adzuna.com/details/6001444899?utm_medium=api&utm_source=7f45f81e"
+    },
+    {
+      "id": "6001444797",
+      "title": "Software Engineer III - Python/Java/Django",
+      "company": "JPMorgan Chase",
+      "location": "Plano, Collin County",
+      "created": "2026-12-12",
+      "salary": null,
+      "url": "https://www.adzuna.com/details/6001444797?utm_medium=api&utm_source=7f45f81e"
+    },
+    {
+      "id": "6001439416",
+      "title": "Associate Software Engineer",
+      "company": "Fortive Corporation",
+      "location": "Highland Park, Dallas",
+      "created": "2026-12-12",
+      "salary": null,
+      "url": "https://www.adzuna.com/details/6001439416?utm_medium=api&utm_source=7f45f81e"
+    },
+    {
+      "id": "6001439415",
+      "title": "Associate Software Engineer",
+      "company": "Fortive Corporation",
+      "location": "Tarrytown, Travis County",
+      "created": "2026-12-12",
+      "salary": null,
+      "url": "https://www.adzuna.com/details/6001439415?utm_medium=api&utm_source=7f45f81e"
+    },
+    {
+      "id": "6001433401",
+      "title": "GPS HST Software Engineer III",
+      "company": "Deloitte",
+      "location": "Tarrytown, Travis County",
+      "created": "2026-12-12",
+      "salary": null,
+      "url": "https://www.adzuna.com/details/6001433401?utm_medium=api&utm_source=7f45f81e"
+    },
+    {
+      "id": "6001433230",
+      "title": "Mobile Developer - Project Software Engineer III",
+      "company": "Deloitte",
+      "location": "San Antonio, Bexar County",
+      "created": "2026-12-12",
+      "salary": null,
+      "url": "https://www.adzuna.com/details/6001433230?utm_medium=api&utm_source=7f45f81e"
+    },
+    {
+      "id": "6001433228",
+      "title": "Mobile Developer - Project Software Engineer III",
+      "company": "Deloitte",
+      "location": "Highland Park, Dallas",
+      "created": "2026-12-12",
+      "salary": null,
+      "url": "https://www.adzuna.com/details/6001433228?utm_medium=api&utm_source=7f45f81e"
+    },
+    {
+      "id": "6001433236",
+      "title": "Mobile Developer - Project Software Engineer III",
+      "company": "Deloitte",
+      "location": "Fort Worth, Tarrant County",
+      "created": "2026-12-12",
+      "salary": null,
+      "url": "https://www.adzuna.com/details/6001433236?utm_medium=api&utm_source=7f45f81e"
+    },
+    {
+      "id": "6001433238",
+      "title": "Mobile Developer - Project Software Engineer III",
+      "company": "Deloitte",
+      "location": "Roanoke, Denton County",
+      "created": "2026-12-12",
+      "salary": null,
+      "url": "https://www.adzuna.com/details/6001433238?utm_medium=api&utm_source=7f45f81e"
+    },
+    {
+      "id": "6001433223",
+      "title": "Mobile Developer - Project Software Engineer III",
+      "company": "Deloitte",
+      "location": "Old Sixth Ward, Houston",
+      "created": "2026-12-12",
+      "salary": null,
+      "url": "https://www.adzuna.com/details/6001433223?utm_medium=api&utm_source=7f45f81e"
+    },
+    {
+      "id": "6001431128",
+      "title": "Full Stack Software Developer",
+      "company": "Cognizant",
+      "location": "Plano, Collin County",
+      "created": "2026-12-12",
+      "salary": null,
+      "url": "https://www.adzuna.com/details/6001431128?utm_medium=api&utm_source=7f45f81e"
+    },
+    {
+      "id": "6001431117",
+      "title": "Full Stack Software Developer",
+      "company": "Cognizant",
+      "location": "La Marque, Galveston County",
+      "created": "2026-12-12",
+      "salary": null,
+      "url": "https://www.adzuna.com/details/6001431117?utm_medium=api&utm_source=7f45f81e"
+    },
+    {
+      "id": "6001430961",
+      "title": "Sr. Software Engineer",
+      "company": "Cisco",
+      "location": "Plano, Collin County",
+      "created": "2026-12-12",
+      "salary": null,
+      "url": "https://www.adzuna.com/details/6001430961?utm_medium=api&utm_source=7f45f81e"
+    },
+    {
+      "id": "6001367453",
+      "title": "Senior Software Development Engineer in Test (SDET)",
+      "company": "Safety Chain",
+      "location": "Grapevine, Tarrant County",
+      "created": "2026-12-12",
+      "salary": "150,000",
+      "url": "https://www.adzuna.com/details/6001367453?utm_medium=api&utm_source=7f45f81e"
+    },
+    {
+      "id": "6001359358",
+      "title": "Software Developer 2",
+      "company": "Oracle",
+      "location": "Austin, Travis County",
+      "created": "2026-12-12",
+      "salary": "83,000-166,100",
+      "url": "https://www.adzuna.com/details/6001359358?utm_medium=api&utm_source=7f45f81e"
+    },
+    {
+      "id": "6001303317",
+      "title": "Software Development Engineer, Measurement, Ad Tech, and Data Science (MADS)",
+      "company": "Amazon",
+      "location": "Austin, Travis County",
+      "created": "2026-12-12",
+      "salary": "143,700-194,400",
+      "url": "https://www.adzuna.com/land/ad/6001303317?se=vkVkY9H28RGj6o5JssM-ew&utm_medium=api&utm_source=7f45f81e&v=86FABFF629AA804533A5C7959BCBEE1ED87EC64F"
+    },
+    {
+      "id": "6001209512",
+      "title": "Senior Audio Software Development Engineer",
+      "company": "HP",
+      "location": "Austin, Travis County",
+      "created": "2026-12-12",
+      "salary": null,
+      "url": "https://www.adzuna.com/details/6001209512?utm_medium=api&utm_source=7f45f81e"
+    },
+    {
+      "id": "6001190820",
+      "title": "Software Development Engineer, Workshop Studio",
+      "company": "Workshop Studio",
+      "location": "Austin, Travis County",
+      "created": "2026-12-12",
+      "salary": "143,700-194,400",
+      "url": "https://www.adzuna.com/land/ad/6001190820?se=vkVkY9H28RGj6o5JssM-ew&utm_medium=api&utm_source=7f45f81e&v=11FE1CA2582CCD1A0BA0B5B869F8FEC3ACF6D129"
+    },
+    {
+      "id": "6001163642",
+      "title": "Software Development Engineer III - C# and Azure",
+      "company": "GM Financial",
+      "location": "Arlington, Tarrant County",
+      "created": "2026-12-12",
+      "salary": null,
+      "url": "https://www.adzuna.com/details/6001163642?utm_medium=api&utm_source=7f45f81e"
+    },
+    {
+      "id": "6001012042",
+      "title": "Software Developer 3",
+      "company": "Oracle",
+      "location": "Austin, Travis County",
+      "created": "2026-12-12",
+      "salary": "96,500-209,500",
+      "url": "https://www.adzuna.com/details/6001012042?utm_medium=api&utm_source=7f45f81e"
+    },
+    {
+      "id": "6000939609",
+      "title": "Software Developer",
+      "company": "US Conec",
+      "location": "Fort Worth, Tarrant County",
+      "created": "2026-12-12",
+      "salary": null,
+      "url": "https://www.adzuna.com/details/6000939609?utm_medium=api&utm_source=7f45f81e"
+    },
+    {
+      "id": "6000935031",
+      "title": "Sr. Software Development Engineer, Agentic AI",
+      "company": "Amazon",
+      "location": "Austin, Travis County",
+      "created": "2026-12-12",
+      "salary": "168,100-227,400",
+      "url": "https://www.adzuna.com/land/ad/6000935031?se=vkVkY9H28RGj6o5JssM-ew&utm_medium=api&utm_source=7f45f81e&v=432A4DE7B4557429B8EC8B24B85150E1E2F8ADB2"
+    },
+    {
+      "id": "6000893378",
+      "title": "Senior Principal Software Engineer – Agentic AI Development-IT",
+      "company": "Dell Technologies",
+      "location": "Round Rock, Williamson County",
+      "created": "2026-12-12",
+      "salary": "147,200-202,400",
+      "url": "https://www.adzuna.com/details/6000893378?utm_medium=api&utm_source=7f45f81e"
+    },
+    {
+      "id": "6000755058",
+      "title": "Software Development Engineer",
+      "company": "McKesson",
+      "location": "Irving, Dallas",
+      "created": "2026-12-12",
+      "salary": "115,800-193,000",
+      "url": "https://www.adzuna.com/details/6000755058?utm_medium=api&utm_source=7f45f81e"
+    },
+    {
+      "id": "6000651408",
+      "title": "Software Development Engineer, Audio Advertising",
+      "company": "Amazon",
+      "location": "Austin, Travis County",
+      "created": "2026-12-12",
+      "salary": "143,700-194,400",
+      "url": "https://www.adzuna.com/land/ad/6000651408?se=vkVkY9H28RGj6o5JssM-ew&utm_medium=api&utm_source=7f45f81e&v=CECCA0110B15ACC4C997B1A44AB068171B5FD9F6"
+    },
+    {
+      "id": "6000586810",
+      "title": "Sr. Software Developer - Platform Engineering",
+      "company": "WorkNovas LLC",
+      "location": "Murphy, Collin County",
+      "created": "2026-12-11",
+      "salary": null,
+      "url": "https://www.adzuna.com/details/6000586810?utm_medium=api&utm_source=7f45f81e"
+    },
+    {
+      "id": "6000500472",
+      "title": "NASA Spacecraft Data Services Web Software Developer",
+      "company": "CACI International",
+      "location": "Houston, Harris County",
+      "created": "2026-12-11",
+      "salary": null,
+      "url": "https://www.adzuna.com/details/6000500472?utm_medium=api&utm_source=7f45f81e"
+    },
+    {
+      "id": "6000487392",
+      "title": "Software/Data Developer",
+      "company": "Robert Half",
+      "location": "Fort Sam Houston, Bexar County",
+      "created": "2026-12-11",
+      "salary": null,
+      "url": "https://www.adzuna.com/land/ad/6000487392?se=vkVkY9H28RGj6o5JssM-ew&utm_medium=api&utm_source=7f45f81e&v=51BC5255E954C3FB459D64E483FF8B31B45EA6A0"
+    },
+    {
+      "id": "6000446091",
+      "title": "Virtual Reality (VR) Software Developer",
+      "company": "Applied Research Associates, Inc",
+      "location": "San Antonio, Bexar County",
+      "created": "2026-12-11",
+      "salary": null,
+      "url": "https://www.adzuna.com/details/6000446091?utm_medium=api&utm_source=7f45f81e"
+    },
+    {
+      "id": "6000390937",
+      "title": "Software Developer 2",
+      "company": "Oracle Corporation",
+      "location": "Bee Cave, Travis County",
+      "created": "2026-12-11",
+      "salary": null,
+      "url": "https://www.adzuna.com/land/ad/6000390937?se=vkVkY9H28RGj6o5JssM-ew&utm_medium=api&utm_source=7f45f81e&v=256CD8673E4C166673B01BEF272151FEAB50131A"
+    },
+    {
+      "id": "6000390895",
+      "title": "Software Developer 3",
+      "company": "Oracle Corporation",
+      "location": "Bee Cave, Travis County",
+      "created": "2026-12-11",
+      "salary": null,
+      "url": "https://www.adzuna.com/land/ad/6000390895?se=vkVkY9H28RGj6o5JssM-ew&utm_medium=api&utm_source=7f45f81e&v=E69EB4DE40DF8ABD1C7D8586F97FF66826FB2321"
+    },
+    {
+      "id": "5999928581",
+      "title": "Software Developer 3",
+      "company": "Oracle",
+      "location": "Tarrytown, Travis County",
+      "created": "2026-12-11",
+      "salary": null,
+      "url": "https://www.adzuna.com/details/5999928581?utm_medium=api&utm_source=7f45f81e"
+    },
+    {
+      "id": "5999928531",
+      "title": "Software Developer 2",
+      "company": "Oracle",
+      "location": "Tarrytown, Travis County",
+      "created": "2026-12-11",
+      "salary": null,
+      "url": "https://www.adzuna.com/details/5999928531?utm_medium=api&utm_source=7f45f81e"
+    },
+    {
+      "id": "5999924411",
+      "title": "Software Engineer - Development",
+      "company": "Kyndryl",
+      "location": "Frisco, Collin County",
+      "created": "2026-12-11",
+      "salary": null,
+      "url": "https://www.adzuna.com/details/5999924411?utm_medium=api&utm_source=7f45f81e"
+    },
+    {
+      "id": "5999906042",
+      "title": "Software Engineer Full Stack / Backend I (Full Time) - United States",
+      "company": "Cisco",
+      "location": "Buckingham, Dallas",
+      "created": "2026-12-11",
+      "salary": null,
+      "url": "https://www.adzuna.com/details/5999906042?utm_medium=api&utm_source=7f45f81e"
+    },
+    {
+      "id": "5999906028",
+      "title": "Software Engineer Full Stack / Backend I (Full Time) - United States",
+      "company": "Cisco",
+      "location": "Tarrytown, Travis County",
+      "created": "2026-12-11",
+      "salary": null,
+      "url": "https://www.adzuna.com/details/5999906028?utm_medium=api&utm_source=7f45f81e"
+    },
+    {
+      "id": "5999906055",
+      "title": "Software Engineer Full Stack / Backend I (Full Time) - United States",
+      "company": "Cisco",
+      "location": "Highland Park, Dallas",
+      "created": "2026-12-11",
+      "salary": null,
+      "url": "https://www.adzuna.com/details/5999906055?utm_medium=api&utm_source=7f45f81e"
+    },
+    {
+      "id": "5999838768",
+      "title": "Entry Level Software Developer",
+      "company": "Revature",
+      "location": "Coppell, Dallas",
+      "created": "2026-12-11",
+      "salary": null,
+      "url": "https://www.adzuna.com/land/ad/5999838768?se=vkVkY9H28RGj6o5JssM-ew&utm_medium=api&utm_source=7f45f81e&v=84E4CF00DD3D7F2691E10751F1DAEFC995C7DEF2"
+    },
+    {
+      "id": "5999838270",
+      "title": "Entry Level Software Developer",
+      "company": "Revature",
+      "location": "Addison, Dallas",
+      "created": "2026-12-11",
+      "salary": null,
+      "url": "https://www.adzuna.com/land/ad/5999838270?se=vkVkY9H28RGj6o5JssM-ew&utm_medium=api&utm_source=7f45f81e&v=8F88E4A04FD325D33AF94502C20A86AA5F99CCBD"
+    },
+    {
+      "id": "5999837494",
+      "title": "Entry Level Software Developer",
+      "company": "Revature",
+      "location": "Highland Park, Dallas",
+      "created": "2026-12-11",
+      "salary": null,
+      "url": "https://www.adzuna.com/land/ad/5999837494?se=vkVkY9H28RGj6o5JssM-ew&utm_medium=api&utm_source=7f45f81e&v=BF6DDF639A4C7AB67D3EE3B60F98846A9C6FF1AB"
+    },
+    {
+      "id": "5999837476",
+      "title": "Entry Level Software Developer",
+      "company": "Revature",
+      "location": "Richardson, Dallas",
+      "created": "2026-12-11",
+      "salary": null,
+      "url": "https://www.adzuna.com/land/ad/5999837476?se=vkVkY9H28RGj6o5JssM-ew&utm_medium=api&utm_source=7f45f81e&v=61F49E26A7C31DD7720B634922C80BFB135951B8"
+    },
+    {
+      "id": "5999837475",
+      "title": "Entry Level Software Developer",
+      "company": "Revature",
+      "location": "Plano, Collin County",
+      "created": "2026-12-11",
+      "salary": null,
+      "url": "https://www.adzuna.com/land/ad/5999837475?se=vkVkY9H28RGj6o5JssM-ew&utm_medium=api&utm_source=7f45f81e&v=0F29CD479B7CA1CDC0B2721BE67CBA16BE307E6E"
+    },
+    {
+      "id": "5999669441",
+      "title": "Senior Software Engineer II",
+      "company": "Bestow",
+      "location": "Dallas, Texas",
+      "created": "2026-12-11",
+      "salary": "175,000-200,000",
+      "url": "https://www.adzuna.com/details/5999669441?utm_medium=api&utm_source=7f45f81e"
+    },
+    {
+      "id": "5999313865",
+      "title": "Software Development Engineer 3, Resi",
+      "company": "Pushpay",
+      "location": "Allen, Collin County",
+      "created": "2026-12-11",
+      "salary": "117,000-135,200",
+      "url": "https://www.adzuna.com/details/5999313865?utm_medium=api&utm_source=7f45f81e"
+    },
+    {
+      "id": "5999308510",
+      "title": "Sr. Software Developer – Platform Engineering",
+      "company": "Cinter Career",
+      "location": "Plano, Collin County",
+      "created": "2026-12-11",
+      "salary": null,
+      "url": "https://www.adzuna.com/details/5999308510?utm_medium=api&utm_source=7f45f81e"
+    },
+    {
+      "id": "5998082085",
+      "title": "Software Engineer II- Full-stack Developer",
+      "company": "Deloitte",
+      "location": "Old Sixth Ward, Houston",
+      "created": "2026-12-10",
+      "salary": null,
+      "url": "https://www.adzuna.com/details/5998082085?utm_medium=api&utm_source=7f45f81e"
+    },
+    {
+      "id": "5998081971",
+      "title": "Software Engineer II- Full-stack Developer",
+      "company": "Deloitte",
+      "location": "Highland Park, Dallas",
+      "created": "2026-12-10",
+      "salary": null,
+      "url": "https://www.adzuna.com/details/5998081971?utm_medium=api&utm_source=7f45f81e"
+    },
+    {
+      "id": "5998048384",
+      "title": "Senior Engineer I, Software Infrastructure",
+      "company": "Persona AI",
+      "location": "Houston, Harris County",
+      "created": "2026-12-10",
+      "salary": null,
+      "url": "https://www.adzuna.com/details/5998048384?utm_medium=api&utm_source=7f45f81e"
+    },
+    {
+      "id": "5997806892",
+      "title": "AI Solutions Software Engineer II/III",
+      "company": "Firefly Aerospace",
+      "location": "Cedar Park, Williamson County",
+      "created": "2026-12-10",
+      "salary": null,
+      "url": "https://www.adzuna.com/details/5997806892?utm_medium=api&utm_source=7f45f81e"
+    },
+    {
+      "id": "5997490323",
+      "title": "RF Test Systems Engineer I – Test Software",
+      "company": "RTX",
+      "location": "Mckinney, Collin County",
+      "created": "2026-12-10",
+      "salary": "57,200-108,800",
+      "url": "https://www.adzuna.com/land/ad/5997490323?se=omEsXfb28RGSCe0hnxOY1A&utm_medium=api&utm_source=7f45f81e&v=A5416BC07482C3C4EB681A23F66D1A5ADD6FCD9F"
+    },
+    {
+      "id": "5997438880",
+      "title": "Full-Stack Software Engineer II, Plans",
+      "company": "Wellfit Technologies",
+      "location": "Irving, Dallas",
+      "created": "2026-12-10",
+      "salary": "98,000-120,000",
+      "url": "https://www.adzuna.com/details/5997438880?utm_medium=api&utm_source=7f45f81e"
+    },
+    {
+      "id": "5997229136",
+      "title": "Software Engineer II",
+      "company": "American Express",
+      "location": "Austin, Travis County",
+      "created": "2026-12-10",
+      "salary": null,
+      "url": "https://www.adzuna.com/details/5997229136?utm_medium=api&utm_source=7f45f81e"
+    },
+    {
+      "id": "5997172240",
+      "title": "Engineer I, Software Infrastructure",
+      "company": "Persona AI",
+      "location": "Houston, Harris County",
+      "created": "2026-12-10",
+      "salary": null,
+      "url": "https://www.adzuna.com/details/5997172240?utm_medium=api&utm_source=7f45f81e"
+    },
+    {
+      "id": "5996272946",
+      "title": "Confluent Senior Software Engineer II, Secure Compute",
+      "company": "IBM",
+      "location": "Austin, Travis County",
+      "created": "2026-12-09",
+      "salary": "131,000-245,000",
+      "url": "https://www.adzuna.com/land/ad/5996272946?se=gjRfXvb28RGBrqcl8Mb7jQ&utm_medium=api&utm_source=7f45f81e&v=94B383DE8325A9C39CCF333A8B7EE119C0489865"
+    },
+    {
+      "id": "5996272924",
+      "title": "Confluent Senior Software Engineer II, Secure Compute",
+      "company": "IBM",
+      "location": "Dallas, Texas",
+      "created": "2026-12-09",
+      "salary": "131,000-245,000",
+      "url": "https://www.adzuna.com/land/ad/5996272924?se=gjRfXvb28RGBrqcl8Mb7jQ&utm_medium=api&utm_source=7f45f81e&v=A18AE50084588ED36079498DADB5866CC11AF90C"
+    },
+    {
+      "id": "5996248404",
+      "title": "Software Quality Assurance Engineer I (Full-Time) - United States",
+      "company": "Cisco",
+      "location": "Buckingham, Dallas",
+      "created": "2026-12-09",
+      "salary": null,
+      "url": "https://www.adzuna.com/details/5996248404?utm_medium=api&utm_source=7f45f81e"
+    },
+    {
+      "id": "5996248406",
+      "title": "Software Engineer Data & AI I (Full Time) - United States",
+      "company": "Cisco",
+      "location": "Tarrytown, Travis County",
+      "created": "2026-12-09",
+      "salary": null,
+      "url": "https://www.adzuna.com/details/5996248406?utm_medium=api&utm_source=7f45f81e"
+    },
+    {
+      "id": "5995879378",
+      "title": "Embedded Software Development Engineer II, AWS Hardware Engineering Services",
+      "company": "Amazon",
+      "location": "Austin, Travis County",
+      "created": "2026-12-09",
+      "salary": "143,700-194,400",
+      "url": "https://www.adzuna.com/land/ad/5995879378?se=gjRfXvb28RGBrqcl8Mb7jQ&utm_medium=api&utm_source=7f45f81e&v=03CBF72F59B46D3E477FF1A9C6A9F92080BB5E40"
+    },
+    {
+      "id": "5995673467",
+      "title": "Software Engineer I",
+      "company": "Everfox",
+      "location": "Richardson, Dallas",
+      "created": "2026-12-09",
+      "salary": "74,100-107,300",
+      "url": "https://www.adzuna.com/details/5995673467?utm_medium=api&utm_source=7f45f81e"
+    },
+    {
+      "id": "5995649277",
+      "title": "Software Engineer II – Digital Services",
+      "company": "Frost Bank",
+      "location": "San Antonio, Bexar County",
+      "created": "2026-12-09",
+      "salary": null,
+      "url": "https://www.adzuna.com/details/5995649277?utm_medium=api&utm_source=7f45f81e"
+    },
+    {
+      "id": "5994794325",
+      "title": "Software Engineer II",
+      "company": "Indeed",
+      "location": "Tarrytown, Travis County",
+      "created": "2026-12-08",
+      "salary": null,
+      "url": "https://www.adzuna.com/details/5994794325?utm_medium=api&utm_source=7f45f81e"
+    },
+    {
+      "id": "5993502921",
+      "title": "Principal Software Engineer I - Platform Billing Core",
+      "company": "Elastic",
+      "location": "Bee Cave, Travis County",
+      "created": "2026-12-07",
+      "salary": null,
+      "url": "https://www.adzuna.com/land/ad/5993502921?se=omEsXfb28RGSCe0hnxOY1A&utm_medium=api&utm_source=7f45f81e&v=9A7F32B82F8081DB3C7555071562106C78A3BD3D"
+    },
+    {
+      "id": "5993502880",
+      "title": "Principal Software Engineer I - Platform Billing Core",
+      "company": "Elastic",
+      "location": "Trammells, Harris County",
+      "created": "2026-12-07",
+      "salary": null,
+      "url": "https://www.adzuna.com/land/ad/5993502880?se=omEsXfb28RGSCe0hnxOY1A&utm_medium=api&utm_source=7f45f81e&v=552F3620623C8F9428D7CC5730B312A6568B40BA"
+    },
+    {
+      "id": "5993502901",
+      "title": "Principal Software Engineer I - CI/CD - Platform Engineering Productivity",
+      "company": "Elastic",
+      "location": "Trammells, Harris County",
+      "created": "2026-12-07",
+      "salary": null,
+      "url": "https://www.adzuna.com/land/ad/5993502901?se=omEsXfb28RGSCe0hnxOY1A&utm_medium=api&utm_source=7f45f81e&v=9102A3670119757D1ABAB2882CA499167E501BF5"
+    },
+    {
+      "id": "5993502300",
+      "title": "Principal Software Engineer I - CI/CD - Platform Engineering Productivity",
+      "company": "Elastic",
+      "location": "Highland Park, Dallas",
+      "created": "2026-12-07",
+      "salary": null,
+      "url": "https://www.adzuna.com/land/ad/5993502300?se=omEsXfb28RGSCe0hnxOY1A&utm_medium=api&utm_source=7f45f81e&v=2A6EE681AD68A194E0F56FFCFCE56B6F6A5724F3"
+    },
+    {
+      "id": "5993502319",
+      "title": "Principal Software Engineer I - CI/CD - Platform Engineering Productivity",
+      "company": "Elastic",
+      "location": "Bee Cave, Travis County",
+      "created": "2026-12-07",
+      "salary": null,
+      "url": "https://www.adzuna.com/land/ad/5993502319?se=omEsXfb28RGSCe0hnxOY1A&utm_medium=api&utm_source=7f45f81e&v=DD2824A78F59623A601DCBBF4C72ECB26CFEB662"
+    },
+    {
+      "id": "5993502239",
+      "title": "Senior Software Engineer II, Cloud Security",
+      "company": "Qualia",
+      "location": "Bee Cave, Travis County",
+      "created": "2026-12-07",
+      "salary": null,
+      "url": "https://www.adzuna.com/land/ad/5993502239?se=gjRfXvb28RGBrqcl8Mb7jQ&utm_medium=api&utm_source=7f45f81e&v=DE371EC2646B14B89A621D506D840C062346E524"
+    },
+    {
+      "id": "5993502138",
+      "title": "Principal Software Engineer I - Platform Billing Core",
+      "company": "Elastic",
+      "location": "Highland Park, Dallas",
+      "created": "2026-12-07",
+      "salary": null,
+      "url": "https://www.adzuna.com/land/ad/5993502138?se=omEsXfb28RGSCe0hnxOY1A&utm_medium=api&utm_source=7f45f81e&v=27938256923B8145E9CF163A7AFA0B3DB6319EE5"
+    },
+    {
+      "id": "5992220861",
+      "title": "Software Development Engineer II, System Health",
+      "company": "Amazon",
+      "location": "Austin, Travis County",
+      "created": "2026-12-06",
+      "salary": "143,700-194,400",
+      "url": "https://www.adzuna.com/land/ad/5992220861?se=gjRfXvb28RGBrqcl8Mb7jQ&utm_medium=api&utm_source=7f45f81e&v=E40624D8F9D4C768A4C59FCEA94067A7F953E63B"
+    },
+    {
+      "id": "5992197388",
+      "title": "AI Software Engineer II (Credit)",
+      "company": "NCC/ProMax",
+      "location": "Balcones, Travis County",
+      "created": "2026-12-06",
+      "salary": null,
+      "url": "https://www.adzuna.com/details/5992197388?utm_medium=api&utm_source=7f45f81e"
+    },
+    {
+      "id": "5992181234",
+      "title": "Software Dev Engineer II - AMZ26886.3",
+      "company": "Amazon",
+      "location": "Austin, Travis County",
+      "created": "2026-12-06",
+      "salary": "143,700-194,400",
+      "url": "https://www.adzuna.com/land/ad/5992181234?se=gjRfXvb28RGBrqcl8Mb7jQ&utm_medium=api&utm_source=7f45f81e&v=270A8FAADE54EE01FAD0B2C003AA80FF698CC2FC"
+    },
+    {
+      "id": "5991331742",
+      "title": "Full Stack Software Engineer II - C#, .NET, Angular",
+      "company": "Nelnet",
+      "location": "Tarrytown, Travis County",
+      "created": "2026-12-05",
+      "salary": null,
+      "url": "https://www.adzuna.com/details/5991331742?utm_medium=api&utm_source=7f45f81e"
+    },
+    {
+      "id": "5991331747",
+      "title": "Full Stack Software Engineer II - C#, .NET, Angular",
+      "company": "Nelnet",
+      "location": "Burleson, Johnson County",
+      "created": "2026-12-05",
+      "salary": null,
+      "url": "https://www.adzuna.com/details/5991331747?utm_medium=api&utm_source=7f45f81e"
+    },
+    {
+      "id": "5990819115",
+      "title": "Software Dev Engineer II - AMZ27754.2",
+      "company": "Amazon",
+      "location": "Irving, Dallas",
+      "created": "2026-12-05",
+      "salary": "143,700-194,400",
+      "url": "https://www.adzuna.com/land/ad/5990819115?se=gjRfXvb28RGBrqcl8Mb7jQ&utm_medium=api&utm_source=7f45f81e&v=739C7FC7A9B755E38583FDFF111E2744C50F2556"
+    },
+    {
+      "id": "5990807873",
+      "title": "Software Dev Engineer II - AMZ27610.2",
+      "company": "Amazon",
+      "location": "Austin, Travis County",
+      "created": "2026-12-05",
+      "salary": "143,700-194,400",
+      "url": "https://www.adzuna.com/land/ad/5990807873?se=gjRfXvb28RGBrqcl8Mb7jQ&utm_medium=api&utm_source=7f45f81e&v=E582511941167C2AA9B41AA5947C29DEEE349517"
+    },
+    {
+      "id": "5990679961",
+      "title": "Software Dev Engineer II - AMZ26546.3",
+      "company": "Amazon",
+      "location": "Dallas, Texas",
+      "created": "2026-12-05",
+      "salary": "143,700-194,400",
+      "url": "https://www.adzuna.com/land/ad/5990679961?se=gjRfXvb28RGBrqcl8Mb7jQ&utm_medium=api&utm_source=7f45f81e&v=E0D3A695FC59E86D23B3C8724F8941DBDAABACF1"
+    },
+    {
+      "id": "5990088318",
+      "title": "AI Software Engineer II (Credit)",
+      "company": "NCC/ProMax",
+      "location": "Austin, Travis County",
+      "created": "2026-12-04",
+      "salary": null,
+      "url": "https://www.adzuna.com/details/5990088318?utm_medium=api&utm_source=7f45f81e"
+    },
+    {
+      "id": "5989799240",
+      "title": "Software Engineer II",
+      "company": "Humana",
+      "location": "Highland Park, Dallas",
+      "created": "2026-12-04",
+      "salary": null,
+      "url": "https://www.adzuna.com/details/5989799240?utm_medium=api&utm_source=7f45f81e"
+    },
+    {
+      "id": "5989788164",
+      "title": "Agentic Software Engineer I",
+      "company": "Deloitte",
+      "location": "San Antonio, Bexar County",
+      "created": "2026-12-04",
+      "salary": null,
+      "url": "https://www.adzuna.com/details/5989788164?utm_medium=api&utm_source=7f45f81e"
+    },
+    {
+      "id": "5989788168",
+      "title": "Agentic Software Engineer I",
+      "company": "Deloitte",
+      "location": "Highland Park, Dallas",
+      "created": "2026-12-04",
+      "salary": null,
+      "url": "https://www.adzuna.com/details/5989788168?utm_medium=api&utm_source=7f45f81e"
+    },
+    {
+      "id": "5989788166",
+      "title": "Agentic Software Engineer I",
+      "company": "Deloitte",
+      "location": "Tarrytown, Travis County",
+      "created": "2026-12-04",
+      "salary": null,
+      "url": "https://www.adzuna.com/details/5989788166?utm_medium=api&utm_source=7f45f81e"
+    },
+    {
+      "id": "5987573192",
+      "title": "Senior Software Engineer II, Ingestion Foundations Team",
+      "company": "Braze",
+      "location": "Austin, Travis County",
+      "created": "2026-12-03",
+      "salary": "172,000-306,000",
+      "url": "https://www.adzuna.com/details/5987573192?utm_medium=api&utm_source=7f45f81e"
+    },
+    {
+      "id": "5987310849",
+      "title": "LTG - Software Engineer II",
+      "company": "Lennar",
+      "location": "Irving, Dallas",
+      "created": "2026-12-03",
+      "salary": "30,000",
+      "url": "https://www.adzuna.com/details/5987310849?utm_medium=api&utm_source=7f45f81e"
+    },
+    {
+      "id": "5986059058",
+      "title": "Senior Software Engineer II, BrazeAI Operator",
+      "company": "Braze",
+      "location": "Austin, Travis County",
+      "created": "2026-12-02",
+      "salary": "172,000-306,000",
+      "url": "https://www.adzuna.com/details/5986059058?utm_medium=api&utm_source=7f45f81e"
+    },
+    {
+      "id": "5981365158",
+      "title": "1000000874.Software Engineer Ii.Info Tech - Applications",
+      "company": "Dallas County",
+      "location": "Dallas, Texas",
+      "created": "2026-11-28",
+      "salary": null,
+      "url": "https://www.adzuna.com/details/5981365158?utm_medium=api&utm_source=7f45f81e"
+    },
+    {
+      "id": "5979796664",
+      "title": "DevOps Software Engineer II",
+      "company": "TransCore",
+      "location": "Round Rock, Williamson County",
+      "created": "2026-11-26",
+      "salary": null,
+      "url": "https://www.adzuna.com/details/5979796664?utm_medium=api&utm_source=7f45f81e"
+    },
+    {
+      "id": "5979628755",
+      "title": "RF Test Systems Engineer II – Test Software",
+      "company": "RTX",
+      "location": "Mckinney, Collin County",
+      "created": "2026-11-26",
+      "salary": "68,900-131,100",
+      "url": "https://www.adzuna.com/land/ad/5979628755?se=gjRfXvb28RGBrqcl8Mb7jQ&utm_medium=api&utm_source=7f45f81e&v=E5912536687153220796676A21BAFC26D8975C16"
+    }
+  ]
+}
