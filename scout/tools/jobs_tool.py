@@ -25,7 +25,6 @@ def search_jobs(
     page: int = 1,
     max_days_old: int = 30,
     title_only: bool = True,
-    what_exclude: str = "",
     distance_km: Optional[int] = None,
 ) -> tuple[str, dict]:
     """Search live job postings (Adzuna). Returns up to 50 postings per call, newest first.
@@ -39,13 +38,12 @@ def search_jobs(
         max_days_old: Only return postings at most this many days old.
         title_only: True = keywords must appear in the job title (precise). False = match
             anywhere in the posting (broader, noisier).
-        what_exclude: Space-separated words to exclude, e.g. "civil mechanical".
         distance_km: Radius around `where` in km (optional).
     """
     args = {
         "what": what, "country": country, "where": where, "page": page,
         "max_days_old": max_days_old, "title_only": title_only,
-        "what_exclude": what_exclude, "distance_km": distance_km,
+        "distance_km": distance_km,
     }
     try:
         result = get_client().search(**args)

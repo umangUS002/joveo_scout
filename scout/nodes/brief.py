@@ -35,6 +35,12 @@ from scout.state import ScoutState
 
 log = logging.getLogger(__name__)
 _NUM = re.compile(r"\d[\d,]*(?:\.\d+)?")
+_INLINE_FACT_IDS = re.compile(r"\s*\((?:[DTCSM]\d+)(?:\s*,\s*[DTCSM]\d+)*\)")
+
+
+def strip_fact_ids(text: str) -> str:
+    """Fact ids are shown in their own column, so remove "(D1, D3)" from client-facing prose."""
+    return _INLINE_FACT_IDS.sub("", text)
 
 
 # ---- grounding --------------------------------------------------------------------------
@@ -168,7 +174,7 @@ def assemble_brief(state: ScoutState, stats: MarketStats, draft: BriefDraft,
             continue
         weakest = min(cited, key=lambda f: _ORDER[f.confidence])
         insights.append(Insight(
-            statement=d.statement, category=cited[0].category, confidence=weakest.confidence,
+            statement=strip_fact_ids(d.statement), category=cited[0].category, confidence=weakest.confidence,
             evidence_postings=min(f.n_postings for f in cited), fact_ids=[f.id for f in cited]))
 
     # Lead skills: only skills that were actually counted; top up from the counts if needed.
@@ -256,11 +262,11 @@ def assemble_brief(state: ScoutState, stats: MarketStats, draft: BriefDraft,
         role=req.role,
         location=req.location,
         country=ADZUNA_COUNTRIES.get(plan.country_code, (plan.country_code.upper(), ""))[0],
-        summary=draft.summary,
+        summary=strip_fact_ids(draft.summary),
         insights=insights,
         recommendations=Recommendations(job_title=draft.suggested_job_title, title_rationale=draft.title_rationale,
                                         salary_band=band, salary_band_note=band_note, lead_skills=lead),
-        hiring_outlook=HiringOutlook(rating=draft.outlook, reason=draft.outlook_reason),
+        hiring_outlook=HiringOutlook(rating=draft.outlook, reason=strip_fact_ids(draft.outlook_reason)),
         market_snapshot=snapshot,
         top_skills=stats.skills[:10],
         top_employers=d.top_employers[:8],

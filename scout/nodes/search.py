@@ -54,7 +54,6 @@ def _plan_message(plan: SearchPlan, calls_left: int) -> str:
         f"- country: {plan.country_code}; location (where): '{plan.location}'"
         + (f"; radius {plan.distance_km} km" if plan.distance_km else "") + "\n"
         f"- max_days_old: {plan.max_days_old}\n"
-        f"- exclude words: {plan.exclude_keywords or 'none'}\n"
         f"- target unique postings: {plan.target_postings}\n"
         f"- API call budget for this run: {calls_left} calls\n"
         "Collect the postings now."
@@ -65,7 +64,7 @@ def _fallback_calls(plan: SearchPlan, title_only: bool) -> list[dict]:
     return [
         {"what": t, "country": plan.country_code, "where": plan.location, "page": 1,
          "max_days_old": plan.max_days_old, "title_only": title_only,
-         "what_exclude": " ".join(plan.exclude_keywords), "distance_km": plan.distance_km}
+         "distance_km": plan.distance_km}
         for t in plan.title_variants[:4]
     ]
 
@@ -136,7 +135,10 @@ def run_search_tools(state: ScoutState) -> dict:
 
     for i, (call_id, args) in enumerate(calls):
         args = dict(args)
-        args.setdefault("country", plan.country_code)
+        # Guardrail: the model chooses queries and pages, but market, area and recency always
+        # come from the (user-approved) plan, so it cannot silently change what is researched.
+        args.update(country=plan.country_code, where=plan.location,
+                    max_days_old=plan.max_days_old, distance_km=plan.distance_km)
         entry = dict(round=rnd, query=str(args.get("what", "")), where=str(args.get("where", "")),
                      page=int(args.get("page", 1) or 1), title_only=bool(args.get("title_only", True)))
 

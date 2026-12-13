@@ -27,7 +27,7 @@ It asks when the request is ambiguous ("Engineer, Texas" → *which kind of engi
 | ➕ Retries and a fallback model | re-ask with the validation errors, then switch to the fallback model; the search model uses `with_fallbacks` | [`scout/llm.py`](scout/llm.py) |
 | ➕ Runs on a free LLM tier | Groq `gpt-oss` models by default, with token caps, smaller batches and a `max_concurrency` limit that keep runs inside the free tier; any LangChain provider works | [`scout/config.py`](scout/config.py) |
 | ⭐ Long-term memory with a LangGraph `Store` | `SqliteStore` remembers currency, usual country and recent searches across runs | [`scout/nodes/intake.py`](scout/nodes/intake.py), [`scout/nodes/brief.py`](scout/nodes/brief.py) |
-| ➕ Tests | 23 offline tests: unit tests plus end-to-end graph, CLI and UI runs with a fake LLM and a mock API | [`tests/`](tests) |
+| ➕ Tests | 25 offline tests: unit tests plus end-to-end graph, CLI and UI runs with a fake LLM and a mock API | [`tests/`](tests) |
 
 ## Architecture
 
@@ -236,7 +236,7 @@ scout/
   render.py           deterministic Markdown renderer
   runner.py, cli.py   progress lines, saving runs, CLI
 app.py                Streamlit UI
-tests/                23 offline tests (unit + end-to-end graph/CLI/UI)
+tests/                25 offline tests (unit + end-to-end graph/CLI/UI)
 samples/              two real runs (clear + ambiguous)
 docs/                 write-up, demo script, auto-generated graph
 ```

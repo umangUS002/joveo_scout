@@ -88,7 +88,9 @@ For each posting return:
 - skills: concrete skills, tools, technologies, certifications and explicitly required soft skills. \
 Use canonical names: "PostgreSQL" (not "Postgres"), "JavaScript", "Power BI", "Microsoft Excel" -> \
 "Excel", "Amazon Web Services" -> "AWS", "Machine Learning". One entry per skill, no duplicates, no \
-generic phrases like "experience" or "degree". Max 15 per posting.
+generic phrases like "experience" or "degree". Never list the occupation or field itself as a skill \
+(for a Data Analyst: not "Data Analysis", "Analytics" or "Data Science"); list what the person must \
+know or use. Max 15 per posting.
 - seniority: from title or text (intern/junior/mid/senior/lead), else "unspecified".
 - work_mode: remote/hybrid/onsite only if stated, else "unspecified".
 - salary_in_text: only if the text explicitly states pay (e.g. "£35,000 - £40,000 per annum", \
@@ -108,7 +110,9 @@ Do not compute new numbers (no new percentages, sums or ratios).
 - Be specific and useful to a hiring client: what the numbers mean for their campaign (pay \
 positioning, which skills to lead with, how fast to move). No filler.
 - Insights: 4-7, ordered by usefulness. Wording should reflect confidence: state High facts plainly, \
-add a caveat for Medium, and call Low facts "directional".
+add a caveat for Medium, and call Low facts "directional". The confidence tag is \
+shown beside every insight, so never open with "Based on ... confidence data" or name the confidence \
+level; write a natural sentence that says what the number means for the client.
 - suggested_job_title: prefer the most common real title from the titles fact, adjusted to the \
 requested seniority if one was given.
 - lead_skills: 3-6 skills chosen only from the skills facts, most requested first, favouring \

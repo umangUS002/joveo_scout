@@ -92,7 +92,21 @@ def canonical_name(name: str) -> Optional[str]:
     return ALIASES.get(key, "")
 
 
-def count_skills(signals: Iterable[PostingSignals], denominator: int, top_n: int = 15) -> list[SkillStat]:
+def is_role_echo(name: str, role: str) -> bool:
+    """True for the job itself dressed up as a skill: "BI Analyst" or "Data analysis" for a Data Analyst."""
+    words = role.lower().split()
+    if not words:
+        return False
+    key, head = skill_key(name), words[-1]
+    field = {"analyst": "analysis", "engineer": "engineering", "developer": "development",
+             "designer": "design", "manager": "management"}.get(head)
+    if name.lower().split()[-1:] == [head]:
+        return True
+    return bool(field) and key == skill_key(" ".join(words[:-1] + [field]))
+
+
+def count_skills(signals: Iterable[PostingSignals], denominator: int, top_n: int = 15,
+                 role: str = "") -> list[SkillStat]:
     surface_forms: dict[str, Counter] = defaultdict(Counter)
     postings_by_key: dict[str, list[str]] = defaultdict(list)
 
@@ -101,7 +115,7 @@ def count_skills(signals: Iterable[PostingSignals], denominator: int, top_n: int
         for raw in sig.skills:
             raw = raw.strip()
             canon = canonical_name(raw)
-            if canon is None:
+            if canon is None or is_role_echo(raw, role):
                 continue
             key = skill_key(canon) if canon else skill_key(raw)
             if key in seen:
@@ -114,6 +128,7 @@ def count_skills(signals: Iterable[PostingSignals], denominator: int, top_n: int
     for key, ids in postings_by_key.items():
         forms = surface_forms[key]
         canon = ALIASES.get(key) or forms.most_common(1)[0][0]
+        canon = canon[:1].upper() + canon[1:]  # 'data quality' -> 'Data quality'
         stats.append(
             SkillStat(
                 name=canon,

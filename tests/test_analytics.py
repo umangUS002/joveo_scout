@@ -111,3 +111,12 @@ def test_grounding_check_flags_invented_numbers():
     allowed = allowed_numbers(facts)
     assert ungrounded_numbers("Median pay is INR 1,230,000 across 42 postings in 2026", allowed) == []
     assert ungrounded_numbers("Pay grew 17% to 1,400,000", allowed) == ["17", "1,400,000"]
+
+
+def test_role_echoes_are_not_skills_and_inline_fact_ids_are_removed():
+    from scout.analytics.skills import count_skills
+    from scout.nodes.brief import strip_fact_ids
+
+    sigs = [PostingSignals(posting_id="a", skills=["BI Analyst", "Data analysis", "SQL"])]
+    assert [s.name for s in count_skills(sigs, 1, role="Data Analyst")] == ["SQL"]
+    assert strip_fact_ids("68 postings (D1), 35% recent (D3, C2).") == "68 postings, 35% recent."

@@ -169,7 +169,7 @@ def build_market_stats(
         salary.notes.append(f"{n_conv} pay figures converted from hourly/daily/monthly to annual.")
 
     # ---- Skills ----------------------------------------------------------------------
-    skills = count_skills(signals.values(), denominator=n_sig)
+    skills = count_skills(signals.values(), denominator=n_sig, role=request.role)
 
     # ---- Facts -------------------------------------------------------------------------
     facts: list[Fact] = []

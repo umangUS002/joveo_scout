@@ -162,3 +162,12 @@ def test_cli_scripted_answers_and_saved_outputs(harness, tmp_path):
     assert {p.name for p in out.iterdir()} == {"brief.json", "brief.md", "transcript.md", "questions.json"}
     transcript = (out / "transcript.md").read_text(encoding="utf-8")
     assert "Which kind of engineer?" in transcript and "PAUSED (interrupt)" in transcript
+
+
+def test_search_area_comes_from_plan_and_exclusions_are_not_sent_to_the_api(harness):
+    mock = harness(Script())
+    app = build_graph(make_checkpointer())
+    _run(app, {"raw_request": "Data Analyst, Bangalore"}, _cfg())
+    for request in mock.requests:
+        assert request.url.params["where"] == "Bangalore"
+        assert "what_exclude" not in request.url.params  # it would filter on the whole ad text
