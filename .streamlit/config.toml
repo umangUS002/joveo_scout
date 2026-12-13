@@ -1,13 +1,24 @@
 [theme]
 base = "light"
-primaryColor = "#4F46E5"
-backgroundColor = "#F6F6FB"
-secondaryBackgroundColor = "#FFFFFF"
-textColor = "#1C1B33"
-baseRadius = "0.7rem"
+primaryColor = "#0F766E"
+backgroundColor = "#F6F7F9"
+secondaryBackgroundColor = "#EEF1F4"
+textColor = "#0B1B2B"
+linkColor = "#0F766E"
+borderColor = "#E2E7ED"
+showWidgetBorder = true
+baseRadius = "0.75rem"
+buttonRadius = "0.7rem"
+font = "Plus Jakarta Sans:https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+headingFont = "Plus Jakarta Sans:https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+codeFont = "JetBrains Mono:https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap"
+headingFontWeights = [800, 700, 700, 600, 600, 600]
+chartCategoricalColors = ["#0F766E", "#F59E0B", "#3B82F6", "#E11D48", "#7C3AED", "#64748B"]
+dataframeHeaderBackgroundColor = "#F1F4F7"
 
 [client]
 toolbarMode = "minimal"
+showSidebarNavigation = false
 
 [browser]
 gatherUsageStats = false
