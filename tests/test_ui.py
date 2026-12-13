@@ -31,3 +31,23 @@ def test_ui_clarify_plan_review_and_brief(harness):
     _button(at, "Approve & search").click().run()
     assert not at.exception
     assert any("Hiring outlook" in m.value for m in at.markdown)
+
+
+def test_ui_resumes_a_run_that_stopped_with_an_error(harness, monkeypatch):
+    harness(Script())
+    from scout.analytics import market
+    from scout.nodes import analysis
+
+    def boom(**_):
+        raise RuntimeError("simulated crash")
+
+    at = AppTest.from_file(str(Path(__file__).resolve().parents[1] / "app.py"), default_timeout=60)
+    at.run()
+    monkeypatch.setattr(analysis, "build_market_stats", boom)
+    _button(at, "Data Analyst, Bangalore").click().run()
+    _button(at, "Approve & search").click().run()
+    assert any("simulated crash" in e.value for e in at.error)
+    monkeypatch.setattr(analysis, "build_market_stats", market.build_market_stats)
+    _button(at, "▶ Resume run").click().run()
+    assert not at.exception
+    assert any("Hiring outlook" in m.value for m in at.markdown)

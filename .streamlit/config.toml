@@ -1,0 +1,19 @@
+[theme]
+base = "light"
+primaryColor = "#4F46E5"
+backgroundColor = "#F6F6FB"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#1C1B33"
+baseRadius = "0.7rem"
+
+[client]
+toolbarMode = "minimal"
+
+[browser]
+gatherUsageStats = false
+
+[server]
+# Reloading code under a running app gives paused runs two copies of the same classes
+# (ValidationError on resume). Restart the app after code changes instead.
+fileWatcherType = "none"
+runOnSave = false

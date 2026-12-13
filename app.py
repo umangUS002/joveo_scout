@@ -29,6 +29,7 @@ import pandas as pd  # noqa: E402
 import streamlit.components.v1 as components  # noqa: E402
 from langgraph.types import Command  # noqa: E402
 
+from scout import ui_theme  # noqa: E402
 from scout.analytics.salary import fmt_money  # noqa: E402
 from scout.config import get_settings, preflight  # noqa: E402
 from scout.graph import make_app  # noqa: E402
@@ -36,8 +37,6 @@ from scout.runner import describe_update, run_config  # noqa: E402
 
 st.set_page_config(page_title="Talent Market Scout", page_icon="🧭", layout="wide")
 
-CONF_ICON = {"High": "🟢", "Medium": "🟡", "Low": "⚪"}
-OUTLOOK_COLOR = {"Favourable": "green", "Competitive": "orange", "Hard to fill": "red"}
 EXAMPLES = ["Data Analyst, Bangalore", "Engineer, Texas", "Registered Nurse, Manchester", "Senior Java Developer, Berlin"]
 
 
@@ -63,7 +62,7 @@ def _config() -> dict:
 def advance(payload) -> None:
     """Run the graph until it finishes or pauses, streaming progress into a status box."""
     ss = st.session_state
-    ss.pending = None
+    ss.pending, ss.error = None, None
     with st.status("Agent working…", expanded=True) as status:
         try:
             for chunk in get_app().stream(payload, _config(), stream_mode="updates"):
@@ -74,15 +73,35 @@ def advance(payload) -> None:
                     line = describe_update(node, update)
                     ss.trace.append((node, line))
                     status.write(f"✅ **{node}**: {line}")
-        except Exception as exc:  # surface, don't crash the UI
-            status.update(label="Run failed", state="error")
-            st.exception(exc)
+        except Exception as exc:  # kept in session_state so it survives the rerun
+            ss.error = f"{type(exc).__name__}: {exc}"
+            status.update(label="Run stopped by an error", state="error")
             return
         if ss.pending:
             status.update(label="Paused: waiting for your input", state="running", expanded=False)
         else:
             ss.done = True
             status.update(label="Brief ready", state="complete", expanded=False)
+
+
+def recover(snapshot) -> None:
+    """The run stopped before finishing (an error, or a click that restarted the page script).
+    The checkpointer still holds everything done so far, so continue from there."""
+    ss = st.session_state
+    waiting = [i.value for t in snapshot.tasks for i in t.interrupts]
+    if waiting:  # it had reached a pause: show that form again
+        ss.pending = waiting[0]
+        st.rerun()
+    if ss.get("error"):
+        st.error(f"**The run stopped:** {ss.error}")
+    if snapshot.next:
+        st.warning(f"Paused part-way, before `{', '.join(dict.fromkeys(snapshot.next))}`. Finished steps are saved. "
+                   "If this was a rate limit, wait a minute first.")
+        if st.button("▶ Resume run", type="primary"):
+            advance(None)  # None = carry on from the last checkpoint
+            st.rerun()
+    else:
+        st.error("This run can't be resumed (the app was restarted). Please start a new search.")
 
 
 # ---------------------------------------------------------------------------------- forms
@@ -133,45 +152,26 @@ def plan_form(p: dict) -> None:
 # ---------------------------------------------------------------------------------- brief
 def show_brief(state: dict) -> None:
     b = state["brief"]
-    s = b.market_snapshot
-    st.subheader(f"{b.role} · {b.location} ({b.country})")
-    color = OUTLOOK_COLOR[b.hiring_outlook.rating]
-    st.markdown(f"### Hiring outlook: :{color}[{b.hiring_outlook.rating}]")
-    st.caption(b.hiring_outlook.reason)
+    st.markdown(ui_theme.outlook_banner(b), unsafe_allow_html=True)
     st.write(b.summary)
-
-    m = st.columns(5)
-    m[0].metric("Postings analysed", s["postings_analysed"], help=f"{s['postings_relevant']} relevant of {s['postings_fetched']} fetched")
-    m[1].metric("Posted last 7 days", s["posted_last_7_days"])
-    m[2].metric("Employers", s["distinct_employers"])
-    m[3].metric("Median pay / yr", fmt_money(s["pay_median"], s["pay_currency"]) if s["pay_median"] else "n/a",
-                help=f"{s['postings_with_pay']} postings disclose pay")
-    m[4].metric("Pay disclosed", f"{round(100 * s['pay_disclosure_rate'])}%")
+    st.markdown(ui_theme.kpis(b), unsafe_allow_html=True)
 
     tabs = st.tabs(["Insights", "Recommendations", "Skills & employers", "Evidence", "Run notes", "Export", "Graph"])
     with tabs[0]:
-        for ins in b.insights:
-            st.markdown(f"{CONF_ICON[ins.confidence]} **{ins.confidence}** · {ins.evidence_postings} postings · "
-                        f"`{', '.join(ins.fact_ids)}`  \n{ins.statement}")
+        st.markdown(ui_theme.insight_cards(b), unsafe_allow_html=True)
         if b.caveats:
             st.markdown("**Caveats**\n" + "\n".join(f"- {c}" for c in b.caveats))
     with tabs[1]:
-        r = b.recommendations
-        st.markdown(f"**Suggested title:** {r.job_title}  \n{r.title_rationale}")
-        if r.salary_band:
-            sb = r.salary_band
-            st.markdown(f"**Salary band:** {fmt_money(sb.low, sb.currency)} – {fmt_money(sb.high, sb.currency)} per year  \n"
-                        f"{CONF_ICON[sb.confidence]} {sb.confidence} · {sb.basis}")
-        else:
-            st.markdown(f"**Salary band:** not recommended. {r.salary_band_note}")
-        st.markdown("**Lead the JD with:** " + ", ".join(f"`{x}`" for x in r.lead_skills))
+        left, right = st.columns(2)
+        left.markdown(ui_theme.title_and_skills_card(b), unsafe_allow_html=True)
+        right.markdown(ui_theme.salary_card(b), unsafe_allow_html=True)
     with tabs[2]:
         if b.top_skills:
             df = pd.DataFrame([{"Skill": x.name, "Share of postings": x.share, "Postings": x.count,
                                 "Variants merged": ", ".join(x.variants)} for x in b.top_skills])
             chart = (
                 alt.Chart(df)
-                .mark_bar(color="#3b6fd8", cornerRadiusEnd=4, height={"band": 0.6})
+                .mark_bar(color="#4F46E5", cornerRadiusEnd=4, height={"band": 0.6})
                 .encode(
                     x=alt.X("Share of postings:Q", axis=alt.Axis(format="%", grid=True, gridOpacity=0.3), title=None),
                     y=alt.Y("Skill:N", sort="-x", title=None),
@@ -225,6 +225,7 @@ def main() -> None:
     _init_state()
     ss = st.session_state
     s = get_settings()
+    st.markdown(ui_theme.CSS, unsafe_allow_html=True)
 
     access_code = os.getenv("APP_ACCESS_CODE")
     if access_code and ss.get("unlocked") is not True:
@@ -250,22 +251,22 @@ def main() -> None:
                 st.json({k: v for k, v in item.value.items()}, expanded=False)
         except Exception:
             pass
-        if st.button("New search", width="stretch"):
-            for k in ("thread_id", "pending", "trace", "done", "request"):
+        st.caption("Jobs data from [Adzuna](https://www.adzuna.co.uk)")
+        if st.button("➕ New search", width="stretch"):
+            for k in ("thread_id", "pending", "trace", "done", "request", "error"):
                 ss.pop(k, None)
             st.rerun()
 
-    st.title("Talent Market Scout")
-    st.caption("Describe the role and location you're hiring for. The agent asks if anything is unclear, "
-               "searches live postings, and writes an evidence-backed market brief.")
+    st.markdown(ui_theme.hero(compact=bool(ss.thread_id)), unsafe_allow_html=True)
 
     if not ss.thread_id:
         with st.form("start"):
             req = st.text_input("Hiring request", placeholder="e.g. Data Analyst, Bangalore")
             go = st.form_submit_button("Research market", type="primary")
-        st.caption("Examples: " + " · ".join(f"`{e}`" for e in EXAMPLES))
+        st.caption("Or try an example")
         cols = st.columns(len(EXAMPLES))
         picked = next((e for c, e in zip(cols, EXAMPLES) if c.button(e, width="stretch")), None)
+        st.markdown(ui_theme.how_it_works(), unsafe_allow_html=True)
         req = picked or (req if go else "")
         if req.strip():
             ss.thread_id, ss.request, ss.trace, ss.done = f"web-{uuid.uuid4().hex[:8]}", req.strip(), [], False
@@ -273,7 +274,7 @@ def main() -> None:
             st.rerun()
         return
 
-    st.markdown(f"**Request:** {ss.request} · thread `{ss.thread_id}`")
+    st.caption(f"Request: **{ss.request}** · thread `{ss.thread_id}`")
     if ss.pending:
         with st.expander("Progress so far", expanded=False):
             st.markdown("\n".join(f"- `{n}` {l}" for n, l in ss.trace))
@@ -283,11 +284,11 @@ def main() -> None:
             plan_form(ss.pending)
         return
 
-    state = get_app().get_state(_config()).values
-    if state.get("brief"):
-        show_brief(state)
+    snapshot = get_app().get_state(_config())
+    if snapshot.values.get("brief") and not snapshot.next:
+        show_brief(snapshot.values)
     else:
-        st.error("The run ended without a brief. Check the logs, then start a new search.")
+        recover(snapshot)
 
 
 main()
