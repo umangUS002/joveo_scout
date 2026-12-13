@@ -80,7 +80,8 @@ def kpis(b: MarketBrief) -> str:
     s = b.market_snapshot
     median = fmt_money(s["pay_median"], s["pay_currency"]) if s["pay_median"] else "n/a"
     items = [("Postings analysed", s["postings_analysed"], f"of {s['postings_fetched']} fetched"),
-             ("New this week", s["posted_last_7_days"], "posted in last 7 days"),
+             ("New this week", s["posted_last_7_days"],
+              "of the newest ads only" if s.get("newest_ads_only") else "posted in last 7 days"),
              ("Employers", s["distinct_employers"], "distinct"),
              ("Median pay / year", median, f"{s['postings_with_pay']} postings state pay"),
              ("Pay disclosed", f"{round(100 * s['pay_disclosure_rate'])}%", "of postings")]

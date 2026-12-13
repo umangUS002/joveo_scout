@@ -27,7 +27,7 @@ It asks when the request is ambiguous ("Engineer, Texas" → *which kind of engi
 | ➕ Retries and a fallback model | re-ask with the validation errors, then switch to the fallback model; the search model uses `with_fallbacks` | [`scout/llm.py`](scout/llm.py) |
 | ➕ Runs on a free LLM tier | Groq `gpt-oss` models by default, with token caps, smaller batches and a `max_concurrency` limit that keep runs inside the free tier; any LangChain provider works | [`scout/config.py`](scout/config.py) |
 | ⭐ Long-term memory with a LangGraph `Store` | `SqliteStore` remembers currency, usual country and recent searches across runs | [`scout/nodes/intake.py`](scout/nodes/intake.py), [`scout/nodes/brief.py`](scout/nodes/brief.py) |
-| ➕ Tests | 26 offline tests: unit tests plus end-to-end graph, CLI and UI runs with a fake LLM and a mock API | [`tests/`](tests) |
+| ➕ Tests | 27 offline tests: unit tests plus end-to-end graph, CLI and UI runs with a fake LLM and a mock API | [`tests/`](tests) |
 
 ## Architecture
 
@@ -236,13 +236,14 @@ scout/
   render.py           deterministic Markdown renderer
   runner.py, cli.py   progress lines, saving runs, CLI
 app.py                Streamlit UI
-tests/                26 offline tests (unit + end-to-end graph/CLI/UI)
+tests/                27 offline tests (unit + end-to-end graph/CLI/UI)
 samples/              two real runs (clear + ambiguous)
 docs/                 write-up, demo script, auto-generated graph
 ```
 
 ## Known limitations
 
+- **Newest ads first.** When more ads match than are collected, recency figures describe the newest slice only. The brief says so, rates that fact Low and leaves it out of the outlook.
 - **Demand-side only.** Adzuna shows job ads, not candidates, so *Hard to fill* is inferred from competition and freshness, not from talent supply. The brief says so.
 - **Truncated descriptions.** Adzuna returns only a snippet of each description (per its docs), so skill counts understate requirements listed further down. Shares are best read as *relative* demand.
 - **Pay disclosure varies by market.** Many markets (India in particular) disclose pay in a minority of ads, and Adzuna's estimated salaries are deliberately excluded, so the pay band may be Medium or Low confidence or withheld.

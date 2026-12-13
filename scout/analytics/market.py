@@ -95,6 +95,7 @@ def build_market_stats(
     local_currency: str,
     total_available: Optional[int],
     location_broadened: bool,
+    newest_only: bool = False,
     now: Optional[datetime] = None,
 ) -> MarketStats:
     now = now or datetime.now(timezone.utc)
@@ -118,7 +119,9 @@ def build_market_stats(
     titles = Counter(_title_key(p.title) for p in analysed)
     work_modes = Counter(s.work_mode for s in signals.values() if s.work_mode != "unspecified")
     seniorities = Counter(s.seniority for s in signals.values() if s.seniority != "unspecified")
+    newest_only = newest_only or len(relevant) > n
     demand = DemandStats(
+        newest_only=newest_only,
         n_fetched=n_fetched,
         n_relevant=len(relevant),
         n_analysed=n,
@@ -188,10 +191,13 @@ def build_market_stats(
             total_available, "Medium",
             "Adzuna's own match count; includes loosely matching ads, so never rated High")
     if ages:
-        add("D3", "demand", "Recency",
-            f"{demand.posted_last_7d} of {n} postings ({_pct(demand.posted_last_7d, n)}%) were posted in the "
-            f"last 7 days; median posting age {demand.median_age_days} days",
-            n, vol, f"{len(ages)} postings with a date")
+        recency = (f"{demand.posted_last_7d} of {n} postings ({_pct(demand.posted_last_7d, n)}%) were posted in the "
+                   f"last 7 days; median posting age {demand.median_age_days} days")
+        if newest_only:
+            recency = (f"Among the newest matching ads collected (not the whole market), {recency}. "
+                       "This overstates how fresh the market is")
+        add("D3", "demand", "Recency", recency, n, "Low" if newest_only else vol,
+            f"{len(ages)} postings with a date")
     if employers:
         top = ", ".join(f"{e.name} ({e.count})" for e in demand.top_employers[:5])
         conf = vol if demand.distinct_employers >= 5 else "Low"
@@ -248,7 +254,7 @@ def build_market_stats(
         score += 1; reasons_txt.append(f"moderate ad volume ({volume_ref:,})")
     else:
         reasons_txt.append(f"low ad volume ({volume_ref:,})")
-    if fresh_share >= 0.35:
+    if fresh_share >= 0.35 and not newest_only:
         score += 1; reasons_txt.append(f"{_pct(demand.posted_last_7d, n)}% of ads posted in the last week")
     if demand.distinct_employers >= 30:
         score += 1; reasons_txt.append(f"{demand.distinct_employers} employers competing")
@@ -258,7 +264,8 @@ def build_market_stats(
 
     signals_out = {
         "ad_volume": f"{volume_ref:,}",
-        "share_posted_last_7d": f"{_pct(demand.posted_last_7d, n)}%",
+        "share_posted_last_7d": "not reliable: only the newest ads were collected" if newest_only
+        else f"{_pct(demand.posted_last_7d, n)}%",
         "distinct_employers": str(demand.distinct_employers),
         "pay_disclosure": f"{_pct(salary.n_disclosed, n)}%",
         "requested_seniority": request.seniority,

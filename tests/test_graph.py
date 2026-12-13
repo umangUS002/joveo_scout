@@ -171,3 +171,15 @@ def test_search_area_comes_from_plan_and_exclusions_are_not_sent_to_the_api(harn
     for request in mock.requests:
         assert request.url.params["where"] == "Bangalore"
         assert "what_exclude" not in request.url.params  # it would filter on the whole ad text
+
+
+def test_recency_is_flagged_when_only_the_newest_ads_were_collected(harness):
+    harness(Script())  # the mock reports far more matching ads than it returns
+    app = build_graph(make_checkpointer())
+    cfg = _cfg()
+    _run(app, {"raw_request": "Data Analyst, Bangalore"}, cfg)
+    state = app.get_state(cfg).values
+    d3 = next(f for f in state["stats"].facts if f.id == "D3")
+    assert d3.confidence == "Low" and "newest" in d3.value
+    assert "posted in the last week" not in state["stats"].heuristic_reason
+    assert any("newest" in w for w in state["brief"].run_notes.warnings)

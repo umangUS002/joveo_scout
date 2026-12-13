@@ -271,6 +271,7 @@ class DemandStats(BaseModel):
     total_available: Optional[int] = None
     posted_last_7d: int = 0
     posted_last_30d: int = 0
+    newest_only: bool = False  # more ads matched than were analysed, newest first
     median_age_days: Optional[float] = None
     distinct_employers: int = 0
     top_employers: list[CountStat] = Field(default_factory=list)

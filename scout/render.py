@@ -30,7 +30,8 @@ def render_markdown(b: MarketBrief, evidence_rows: int = 15) -> str:
     out.append(f"| Postings analysed (relevant / fetched) | {s['postings_analysed']} ({s['postings_relevant']} / {s['postings_fetched']}) |")
     if s.get("live_ads_largest_query"):
         out.append(f"| Live ads, largest single query (Adzuna count) | {s['live_ads_largest_query']:,} |")
-    out.append(f"| Posted in the last 7 days | {s['posted_last_7_days']} |")
+    note = " (newest ads only; overstates freshness)" if s.get("newest_ads_only") else ""
+    out.append(f"| Posted in the last 7 days | {s['posted_last_7_days']}{note} |")
     out.append(f"| Median posting age | {s['median_posting_age_days'] if s['median_posting_age_days'] is not None else 'n/a'} days |")
     out.append(f"| Distinct employers | {s['distinct_employers']} |")
     cur = s["pay_currency"]

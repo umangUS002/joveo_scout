@@ -123,6 +123,20 @@ def _market_size(state: ScoutState) -> int | None:
     return max(vals) if vals else None
 
 
+def _results_left_unfetched(state: ScoutState) -> bool:
+    """True if any search matched more ads than its pages returned. Adzuna is queried newest
+    first, so what we hold is then the newest slice of the market, not a fair sample of it."""
+    returned: dict[tuple, int] = {}
+    total: dict[tuple, int] = {}
+    for e in state.get("fetch_log", []):
+        if e.total_available is None:
+            continue
+        key = (e.query, e.where, e.title_only)
+        returned[key] = returned.get(key, 0) + e.returned
+        total[key] = max(total.get(key, 0), e.total_available)
+    return any(total[k] > returned[k] for k in total)
+
+
 def aggregate_analysis(state: ScoutState) -> dict:
     """Fan-in: merge all batch results and compute deterministic market statistics."""
     by_id = {p.id: p for p in state.get("postings", [])}
@@ -139,8 +153,12 @@ def aggregate_analysis(state: ScoutState) -> dict:
         local_currency=ADZUNA_COUNTRIES.get(plan.country_code, ("", "USD"))[1],
         total_available=_market_size(state),
         location_broadened=any(b.widened_location for b in state.get("broadening", [])),
+        newest_only=_results_left_unfetched(state),
     )
     warnings = []
+    if stats.demand.newest_only:
+        warnings.append("Only the newest matching ads were analysed, so recency figures overstate how fresh "
+                        "the market is and do not affect the hiring outlook.")
     if stats.failed_batches:
         warnings.append(f"{stats.failed_batches} analysis batch(es) failed; skill counts cover "
                         f"{stats.n_with_signals} of {len(analysed)} postings.")
