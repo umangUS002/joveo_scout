@@ -209,12 +209,22 @@ def show_brief(state: dict) -> None:
         with st.expander("Markdown preview"):
             st.markdown(state["brief_markdown"])
     with tabs[6]:
-        mermaid = get_app().get_graph().draw_mermaid()
+        # Passed to Mermaid as a JavaScript string: inside HTML, the diagram's <p> tags would be
+        # parsed as page elements and break its syntax.
+        diagram = json.dumps(get_app().get_graph().draw_mermaid()).replace("</", "<\\/")
         components.html(
-            f"""<div class="mermaid">{mermaid}</div>
+            f"""<div id="graph">Loading diagram...</div>
             <script type="module">
               import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
-              mermaid.initialize({{ startOnLoad: true, theme: 'neutral' }});
+              mermaid.initialize({{ startOnLoad: false, theme: 'neutral' }});
+              const box = document.getElementById('graph');
+              let drawn = false;
+              // Draw only once the tab is visible: Mermaid cannot measure text in a hidden frame.
+              new ResizeObserver(async () => {{
+                if (drawn || !document.body.clientWidth) return;
+                drawn = true;
+                box.innerHTML = (await mermaid.render('scout-graph', {diagram})).svg;
+              }}).observe(document.body);
             </script>""",
             height=900, scrolling=True,
         )
