@@ -280,9 +280,11 @@ def top_bar() -> None:
     ss = st.session_state
     s = get_settings()
     with st.container(key="nav"):
-        cols = st.columns([4, 1.2, 1.5, 1.7], vertical_alignment="center")
-        # Keep the controls flush right: the "New search" slot only exists once a run has started.
-        brand, badge, settings, new = cols if ss.thread_id else (cols[0], cols[2], cols[3], None)
+        # Same widths either way; before a run starts there is no "New search", so the brand takes its room.
+        if ss.thread_id:
+            brand, badge, settings, new = st.columns([4, 1.2, 1.5, 1.7], vertical_alignment="center")
+        else:
+            (brand, badge, settings), new = st.columns([5.7, 1.2, 1.5], vertical_alignment="center"), None
         brand.markdown(ui_theme.nav(), unsafe_allow_html=True)
         badge.markdown(ui_theme.live_badge(), unsafe_allow_html=True)
         with settings.popover("Settings", icon=":material/tune:", width="stretch"):

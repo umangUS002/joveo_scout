@@ -61,7 +61,8 @@ code {font-size:.82em;}
                color:transparent;}
 .hero p {font-size:1.08rem; line-height:1.6; max-width:640px; margin:0; color:#B8D9D3;}
 .st-key-search {background:var(--surface); border:1px solid var(--line); border-radius:20px; padding:18px 18px 8px;
-                box-shadow:0 18px 40px rgba(6,19,29,.16); margin:-62px 28px 0; position:relative; z-index:2;}
+                box-shadow:0 18px 40px rgba(6,19,29,.16); margin:-62px auto 0; width:calc(100% - 56px) !important;
+                box-sizing:border-box; position:relative; z-index:2;}
 .st-key-search [data-testid="stForm"] {border:none; padding:0;}
 .st-key-search input {font-size:1.05rem; padding-top:.7rem; padding-bottom:.7rem;}
 .st-key-search button[kind="primaryFormSubmit"], .st-key-search button[data-testid="stBaseButton-primaryFormSubmit"]
@@ -88,9 +89,17 @@ code {font-size:.82em;}
 .step:last-child::before {display:none;}
 .step b {display:block; color:var(--ink); margin-bottom:4px;}
 .step span {color:var(--muted); font-size:.88rem; line-height:1.5;}
-.footer {margin-top:56px; padding-top:18px; border-top:1px solid var(--line); display:flex; justify-content:space-between;
-         flex-wrap:wrap; gap:8px; color:var(--muted); font-size:.82rem;}
+.footer {margin-top:56px; padding:20px 0 4px; border-top:1px solid var(--line); display:flex; justify-content:space-between;
+         align-items:center; flex-wrap:wrap; gap:14px; color:var(--muted); font-size:.82rem;}
 .footer a {color:var(--muted);}
+.footer .about {line-height:1.6;}
+.footer .maker {display:flex; align-items:center; gap:10px;}
+.footer .maker b {color:var(--ink); font-weight:700;}
+.footer .social {width:34px; height:34px; border-radius:10px; display:grid; place-items:center; color:var(--ink);
+                 background:var(--surface); border:1px solid var(--line); box-shadow:var(--shadow);
+                 transition:color .15s, border-color .15s, transform .15s;}
+.footer .social:hover {color:var(--teal); border-color:var(--teal); transform:translateY(-1px);}
+.footer .social svg {display:block;}
 
 /* ---------- run page */
 .runhead {background:var(--surface); border:1px solid var(--line); border-radius:20px; padding:22px 26px;
@@ -187,8 +196,32 @@ code {font-size:.82em;}
 .qa .qq {color:var(--muted); font-size:.88rem;} .qa .aa {color:var(--ink); font-weight:700;}
 @media (max-width: 900px) {
   .kpis, .grid4 {grid-template-columns:repeat(2,1fr);} .grid3, .briefhead {grid-template-columns:1fr;}
-  .hero {padding:40px 26px 84px;} .hero h1 {font-size:2.2rem;} .st-key-search {margin:-58px 10px 0;}
+  .kpi:last-child:nth-child(odd) {grid-column:1 / -1;}
+  .hero {padding:40px 26px 84px;} .hero h1 {font-size:2.2rem;}
+  .st-key-search {width:calc(100% - 20px) !important; margin-top:-58px;}
   .step::before {display:none;}
+}
+@media (max-width: 640px) {
+  [data-testid="stMainBlockContainer"], .block-container {padding-left:.9rem; padding-right:.9rem;}
+  /* Top bar: brand on its own line, the buttons side by side under it (Streamlit would stack every column). */
+  .st-key-nav {padding:12px;}
+  .st-key-nav [data-testid="stHorizontalBlock"] {flex-direction:row !important; flex-wrap:wrap !important; gap:10px !important;}
+  .st-key-nav [data-testid="stColumn"] {flex:1 1 0 !important; min-width:0 !important; width:auto !important;}
+  .st-key-nav [data-testid="stColumn"]:first-child {flex:1 1 100% !important;}
+  .st-key-nav [data-testid="stColumn"]:has(.badge-wrap) {display:none !important;}
+  .brand .tag {font-size:.7rem;}
+  /* Stacked form columns don't need desktop-sized gaps. */
+  [data-testid="stHorizontalBlock"] {gap:.6rem !important;}
+  .hero {padding:32px 20px 80px; border-radius:20px;} .hero h1 {font-size:1.95rem;} .hero p {font-size:.98rem;}
+  .st-key-search {padding:14px 14px 6px;}
+  .section-sub {font-size:1.3rem;}
+  .runhead, [data-testid="stForm"] {padding:18px;} .runhead h2 {font-size:1.35rem;}
+  .stepper {flex-wrap:nowrap;} .stepper .bar {min-width:10px; margin:0 6px;}
+  .stepper .s span {display:none;} .stepper .s.now span {display:inline;}
+  .titlecard h2 {font-size:1.55rem;} .outlook .rating {font-size:1.45rem;}
+  .kpi {padding:14px;} .kpi .v {font-size:1.3rem;}
+  .insight {gap:12px;}
+  .footer {flex-direction:column; align-items:flex-start;}
 }
 </style>
 """
@@ -263,9 +296,30 @@ def landing_sections() -> str:
             f'<div class="grid4">{s}</div>')
 
 
+AUTHOR = "Umang Srivastava"
+LINKEDIN_URL = "https://www.linkedin.com/in/umang-srivastava-339b131b6/"
+GITHUB_URL = "https://github.com/umangUS002"
+_LINKEDIN_SVG = ('<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 '
+                 "20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 "
+                 "1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 "
+                 "4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.23 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 "
+                 '0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>')
+_GITHUB_SVG = ('<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 '
+               "12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57l-.02-2.04c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76"
+               "-1.08-.74.09-.73.09-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3"
+               "-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0"
+               "c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92"
+               '.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3"/></svg>')
+
+
 def footer() -> str:
-    return ('<div class="footer"><span>Talent Market Scout · LangGraph agent with human-in-the-loop review</span>'
-            '<span>Jobs data from <a href="https://www.adzuna.co.uk" target="_blank">Adzuna</a></span></div>')
+    return ('<div class="footer"><div class="about">Talent Market Scout · LangGraph agent with human-in-the-loop review'
+            '<br>Jobs data from <a href="https://www.adzuna.co.uk" target="_blank" rel="noopener">Adzuna</a></div>'
+            f'<div class="maker"><span>Made by <b>{AUTHOR}</b></span>'
+            f'<a class="social" href="{LINKEDIN_URL}" target="_blank" rel="noopener" aria-label="{AUTHOR} on LinkedIn" '
+            f'title="LinkedIn">{_LINKEDIN_SVG}</a>'
+            f'<a class="social" href="{GITHUB_URL}" target="_blank" rel="noopener" aria-label="{AUTHOR} on GitHub" '
+            f'title="GitHub">{_GITHUB_SVG}</a></div></div>')
 
 
 def run_header(request: str, stage: int, done: bool, note: str = "") -> str:
@@ -275,7 +329,7 @@ def run_header(request: str, stage: int, done: bool, note: str = "") -> str:
         mark = "✓" if state == "done" else str(i + 1)
         if i:
             parts.append(f'<div class="bar {"done" if done or i <= stage else ""}"></div>')
-        parts.append(f'<div class="s {state}"><i>{mark}</i>{name}</div>')
+        parts.append(f'<div class="s {state}"><i>{mark}</i><span>{name}</span></div>')
     return (f'<div class="runhead"><div class="kicker">Market research</div><h2>{escape(request)}</h2>'
             f'<div class="meta">{escape(note)}</div><div class="stepper">{"".join(parts)}</div></div>')
 
