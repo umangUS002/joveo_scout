@@ -20,6 +20,7 @@ os.environ.update({
     "GROQ_API_KEY": "test-not-used",
     "ADZUNA_APP_ID": "test", "ADZUNA_APP_KEY": "test", "ADZUNA_MIN_INTERVAL_S": "0",
     "ADZUNA_CACHE_TTL_S": "0", "ANTHROPIC_API_KEY": "test-not-used", "ADZUNA_BACKOFF_S": "0", "LLM_FALLBACK_MODEL": "",
+    "LLM_TPM_LIMIT": "0",  # fake models: no pacing
 })
 
 from langchain_core.messages import AIMessage  # noqa: E402

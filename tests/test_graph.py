@@ -6,6 +6,7 @@ import uuid
 
 from langgraph.types import Command
 
+from scout import config as scout_config
 from scout.graph import build_graph, make_checkpointer, make_store
 from scout.models import MarketBrief
 from tests.conftest import AdzunaMock, Script
@@ -71,6 +72,9 @@ def test_large_market_is_batched_in_parallel(harness):
     assert len(state["analysis_ids"]) > 200
     assert len(state["batch_results"]) == -(-len(state["analysis_ids"]) // 40)
     assert state["brief"].run_notes.postings_analysed > 200
+    # On Groq, batches alternate between two models so each model's per-minute quota is used.
+    s = scout_config.get_settings()
+    assert {r.model for r in state["batch_results"]} == {s.llm_fast_model, s.llm_model}
 
 
 def test_thin_results_broaden_twice_then_continue(harness):

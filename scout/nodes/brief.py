@@ -1,5 +1,3 @@
-"""Brief writing (structured output + grounding check) and long-term memory write-back."""
-
 from __future__ import annotations
 
 import logging

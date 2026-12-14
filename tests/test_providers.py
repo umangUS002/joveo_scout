@@ -83,3 +83,15 @@ def test_max_concurrency_caps_parallel_batches(harness, monkeypatch):
     state = app.get_state(cfg).values
     assert len(state["batch_results"]) == 15
     assert peak[0] == 2
+
+
+def test_token_pacer_queues_requests_instead_of_exceeding_the_limit():
+    from scout.llm import TokenPacer
+
+    now = [0.0]
+    pacer = TokenPacer(clock=lambda: now[0], sleep=lambda s: now.__setitem__(0, now[0] + s))
+    assert pacer.wait("m", 4000, 7000) == 0          # first batch goes straight away
+    waited = pacer.wait("m", 4000, 7000)             # second would exceed 7000/min: it waits
+    assert 59 <= waited <= 66 and now[0] >= 60
+    assert pacer.wait("other-model", 4000, 7000) == 0  # each model has its own budget
+    assert pacer.wait("m", 10**6, 0) == 0            # limit 0 = pacing off

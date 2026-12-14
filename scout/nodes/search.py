@@ -19,7 +19,7 @@ import re
 from langchain_core.messages import AIMessage, HumanMessage, SystemMessage, ToolMessage
 
 from scout.config import get_settings
-from scout.llm import tool_calling_model
+from scout.llm import pace, tool_calling_model
 from scout.models import BroadeningStep, FetchLogEntry, Posting, SearchPlan
 from scout.prompts import SEARCH_SYSTEM
 from scout.state import ScoutState, posting_fingerprint
@@ -82,6 +82,7 @@ def search_agent(state: ScoutState) -> dict:
 
     ai = None
     try:
+        pace(s.llm_model, history + new_msgs, s.llm_max_tokens + 400)  # + the tool schema
         ai = tool_calling_model([search_jobs]).invoke(history + new_msgs)
     except Exception as exc:
         log.warning("Search model failed: %s", exc)

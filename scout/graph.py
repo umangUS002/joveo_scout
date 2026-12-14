@@ -1,20 +1,3 @@
-"""Graph assembly. Read this file to see the whole agent at a glance.
-
-    START -> load_memory -> assess_request --clear--> plan_search -> review_plan --approved--> search_agent
-                                 ^   |ask                 ^              |revise
-                                 |   v                    +--------------+
-                                 +- clarify  (interrupt #1)        (interrupt #2, optional)
-
-    search_agent --tools--> run_search_tools --continue--> search_agent
-         |done                    |done
-         v                        v
-    evaluate_coverage --broaden--> broaden_search --> search_agent      (max 2 retries)
-         |enough / proceed_anyway
-         v
-    prepare_analysis ==Send x N==> analyse_batch (parallel) --> aggregate_analysis
-         --> write_brief --> save_memory --> END
-"""
-
 from __future__ import annotations
 
 import sqlite3

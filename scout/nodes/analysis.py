@@ -99,7 +99,9 @@ def analyse_batch(payload: BatchInput) -> dict:
         return problems
 
     try:
-        out, model, _ = structured_call(BatchExtraction, messages, tier="fast", validate=validate)
+        models = [s.llm_fast_model, s.llm_model] if s.analysis_spread_models else [s.llm_fast_model]
+        out, model, _ = structured_call(BatchExtraction, messages, tier="fast", validate=validate,
+                                        model_spec=models[payload["batch_id"] % len(models)])
         seen, signals = set(), []
         for sig in out.postings:
             if sig.posting_id in ids and sig.posting_id not in seen:

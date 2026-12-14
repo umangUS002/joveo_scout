@@ -1,15 +1,3 @@
-"""The typed graph state.
-
-Design rules:
-* Fields are grouped by the stage that writes them, so you can read the state top to
-  bottom in the same order as the graph runs.
-* Append-only logs (Q&A, fetch log, batch results, notes) use reducers, so parallel
-  branches (the Send fan-out) and loops can add to them without overwriting each other.
-* `postings` uses a de-duplicating reducer: any node can return new postings and the
-  state keeps exactly one copy per job (same Adzuna id, or same title+company+location).
-* Everything is JSON/msgpack-serialisable, so the checkpointer can pause and resume.
-"""
-
 from __future__ import annotations
 
 import operator

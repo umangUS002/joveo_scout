@@ -27,7 +27,7 @@ It asks when the request is ambiguous ("Engineer, Texas" → *which kind of engi
 | ➕ Retries and a fallback model | re-ask with the validation errors, then switch to the fallback model; the search model uses `with_fallbacks` | [`scout/llm.py`](scout/llm.py) |
 | ➕ Runs on a free LLM tier | Groq `gpt-oss` models by default, with token caps, smaller batches and a `max_concurrency` limit that keep runs inside the free tier; any LangChain provider works | [`scout/config.py`](scout/config.py) |
 | ⭐ Long-term memory with a LangGraph `Store` | `SqliteStore` remembers currency, usual country and recent searches across runs | [`scout/nodes/intake.py`](scout/nodes/intake.py), [`scout/nodes/brief.py`](scout/nodes/brief.py) |
-| ➕ Tests | 27 offline tests: unit tests plus end-to-end graph, CLI and UI runs with a fake LLM and a mock API | [`tests/`](tests) |
+| ➕ Tests | 28 offline tests: unit tests plus end-to-end graph, CLI and UI runs with a fake LLM and a mock API | [`tests/`](tests) |
 
 ## Architecture
 
@@ -177,9 +177,11 @@ Groq's free tier allows roughly **30 requests and 8K tokens per minute, and 200K
 | `LLM_MAX_CONCURRENCY` | 2 | LangGraph's `max_concurrency` caps the parallel `Send` batches |
 | `LLM_MAX_TOKENS` / `LLM_FAST_MAX_TOKENS` | 4000 / 3000 | caps output, including gpt-oss reasoning tokens |
 | `MAX_SEARCH_STEPS_PER_ROUND` | 6 | gpt-oss makes one tool call per turn |
-| retries | 6 | Groq returns 429 with `retry-after`, and the client waits and retries |
+| `LLM_TPM_LIMIT` | 7000 | client-side tokens-per-minute pacing per model; Groq counts input + `max_tokens`, so parallel batches queue instead of failing with 429 |
+| `ANALYSIS_SPREAD_MODELS` | on | batches alternate between the fast and main models, using two per-minute quotas instead of one |
+| retries | 6 | if a 429 still happens, Groq sends `retry-after` and the client waits and retries |
 
-Groq's strict JSON mode does not allow optional fields, so the agent uses best-effort `json_schema`: Pydantic validates every response, and invalid output is re-asked and then sent to the fallback model. Expect a run to take about 1–3 minutes on the free tier.
+Groq's strict JSON mode does not allow optional fields, so the agent uses best-effort `json_schema`: Pydantic validates every response, and invalid output is re-asked and then sent to the fallback model. Expect a run to take about 2–4 minutes on the free tier.
 
 **Other providers:** Claude works with `LLM_MODEL=anthropic:claude-opus-5-5`, `LLM_FAST_MODEL=anthropic:claude-haiku-5-5` and `ANTHROPIC_API_KEY` (larger batches switch on automatically). Any other LangChain chat provider works once its package is installed.
 
@@ -236,7 +238,7 @@ scout/
   render.py           deterministic Markdown renderer
   runner.py, cli.py   progress lines, saving runs, CLI
 app.py                Streamlit UI
-tests/                27 offline tests (unit + end-to-end graph/CLI/UI)
+tests/                28 offline tests (unit + end-to-end graph/CLI/UI)
 samples/              two real runs (clear + ambiguous)
 docs/                 write-up, demo script, auto-generated graph
 ```

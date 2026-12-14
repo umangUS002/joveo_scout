@@ -14,6 +14,9 @@ schema-constrained output -> Pydantic validation -> optional semantic validation
 from __future__ import annotations
 
 import logging
+import threading
+import time
+from collections import deque
 from functools import lru_cache
 from typing import Callable, Literal, Optional, Sequence, TypeVar
 
@@ -32,6 +35,53 @@ Tier = Literal["main", "fast"]
 
 class LLMCallError(RuntimeError):
     """Raised when every model and attempt failed to produce valid structured output."""
+
+
+class TokenPacer:
+    """Keeps each model under a tokens-per-minute budget, across parallel batches.
+
+    Groq's free tier counts a request as prompt tokens + max_tokens. Without pacing, parallel
+    analysis batches exceed the limit together, exhaust their retries and fail. With it, a
+    request simply waits until the last minute's usage leaves room for it.
+    """
+
+    def __init__(self, clock: Callable[[], float] = time.monotonic, sleep: Callable[[float], None] = time.sleep):
+        self._clock, self._sleep = clock, sleep
+        self._lock = threading.Lock()
+        self._sent: dict[str, deque] = {}
+
+    def wait(self, key: str, tokens: int, tpm: int) -> float:
+        """Block until `tokens` fit in the rolling 60-second window. Returns seconds waited."""
+        if tpm <= 0:
+            return 0.0
+        tokens, waited = min(tokens, tpm), 0.0
+        while True:
+            with self._lock:
+                now = self._clock()
+                sent = self._sent.setdefault(key, deque())
+                while sent and now - sent[0][0] >= 60:
+                    sent.popleft()
+                if sum(t for _, t in sent) + tokens <= tpm:
+                    sent.append((now, tokens))
+                    return waited
+                pause = min(60 - (now - sent[0][0]) + 0.2, 5.0)
+            self._sleep(pause)
+            waited += pause
+
+
+PACER = TokenPacer()
+
+
+def estimate_tokens(messages: Sequence[BaseMessage], max_tokens: int) -> int:
+    """Rough upper estimate of what the provider will count: prompt (~3.5 chars/token) + max_tokens."""
+    chars = sum(len(m.content) if isinstance(m.content, str) else len(str(m.content)) for m in messages)
+    return int(chars / 4) + 10 * len(messages) + max_tokens
+
+
+def pace(spec: str, messages: Sequence[BaseMessage], max_tokens: int) -> None:
+    waited = PACER.wait(spec, estimate_tokens(messages, max_tokens), get_settings().llm_tpm_limit)
+    if waited:
+        log.info("Paced %s for %.0fs to stay under the tokens-per-minute limit", spec, waited)
 
 
 def tier_spec(tier: Tier) -> str:
@@ -102,6 +152,7 @@ def structured_call(
     tier: Tier = "main",
     validate: Optional[Callable[[T], list[str]]] = None,
     attempts: int = 2,
+    model_spec: Optional[str] = None,
 ) -> tuple[T, str, list[str]]:
     """Return (parsed, model_spec, unresolved_problems).
 
@@ -111,7 +162,7 @@ def structured_call(
     (for example by dropping an ungrounded insight) instead of failing the whole run.
     """
     s = get_settings()
-    specs = [tier_spec(tier)]
+    specs = [model_spec or tier_spec(tier)]  # model_spec: a different model with this tier's settings
     if s.llm_fallback_model and s.llm_fallback_model not in specs:
         specs.append(s.llm_fallback_model)
 
@@ -121,6 +172,7 @@ def structured_call(
         convo = list(messages)
         for attempt in range(1, attempts + 1):
             try:
+                pace(spec, convo, _max_tokens_for(tier))
                 model = get_chat_model(spec, _effort_for(tier), _max_tokens_for(tier))
                 runnable = model.with_structured_output(schema, method=structured_method(spec), include_raw=True)
                 out = runnable.invoke(convo)

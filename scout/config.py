@@ -71,6 +71,12 @@ class Settings:
     llm_max_tokens: int = field(default_factory=lambda: _int("LLM_MAX_TOKENS", _pd(4000, 16000)))
     llm_fast_max_tokens: int = field(default_factory=lambda: _int("LLM_FAST_MAX_TOKENS", _pd(3000, 16000)))
     llm_max_concurrency: int = field(default_factory=lambda: _int("LLM_MAX_CONCURRENCY", _pd(2, 8)))
+    # Client-side tokens-per-minute budget per model (0 = off). Groq's free tier allows 8,000 TPM per
+    # model and counts input + max_tokens, so pacing below that queues requests instead of hitting 429s.
+    llm_tpm_limit: int = field(default_factory=lambda: _int("LLM_TPM_LIMIT", _pd(7000, 0)))
+    # Alternate analysis batches between the fast and main models: on Groq each has its own
+    # per-minute quota, so this roughly doubles extraction throughput on the free tier.
+    analysis_spread_models: bool = field(default_factory=lambda: _bool("ANALYSIS_SPREAD_MODELS", _pd(True, False)))
 
     # --- Jobs API --------------------------------------------------------------------
     adzuna_app_id: str = field(default_factory=lambda: os.getenv("ADZUNA_APP_ID", ""))
